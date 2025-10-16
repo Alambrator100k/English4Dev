@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English for Programmers - تعلم الإنجليزية للمبرمجين</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* أساسيات التصميم */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* التصميم المتجاوب */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 10px;
+            }
+        }
+        
+        /* الترويسة */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background-color: var(--primary);
+                padding: 1rem;
+                z-index: 100;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+        }
+        
+        /* قسم البطل */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.9)), url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #2980b9;
+        }
+        
+        /* الأقسام */
+        section {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent);
+            margin: 0.5rem auto;
+        }
+        
+        /* البطاقات */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .card-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        .card-body ul {
+            list-style-position: inside;
+            margin-bottom: 1rem;
+        }
+        
+        .card-body li {
+            margin-bottom: 0.5rem;
+        }
+        
+        /* الجداول */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: right;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        /* قسم المبرمجين */
+        .programmer-section {
+            background-color: var(--light);
+        }
+        
+        .code-block {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1.5rem;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+        }
+        
+        .code-comment {
+            color: #75715e;
+        }
+        
+        .code-keyword {
+            color: #f92672;
+        }
+        
+        .code-string {
+            color: #e6db74;
+        }
+        
+        /* أنظمة التعليم */
+        .learning-plans {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .plan {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .plan:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .plan.popular::before {
+            content: 'الأكثر شيوعاً';
+            position: absolute;
+            top: 20px;
+            left: -30px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 30px;
+            transform: rotate(-45deg);
+            font-size: 0.8rem;
+            z-index: 1;
+        }
+        
+        .plan-header {
+            background: var(--primary);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .plan-body {
+            padding: 1.5rem;
+        }
+        
+        .plan-features {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+        
+        .plan-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .plan-features li i {
+            color: var(--success);
+            margin-left: 0.5rem;
+        }
+        
+        .plan-price {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 1.5rem 0;
+            color: var(--primary);
+        }
+        
+        /* الأسئلة والاختبارات */
+        .quiz-container {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+        }
+        
+        .question {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .option {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .option:hover {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .option.selected {
+            background: var(--success);
+            color: white;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: #eee;
+            border-radius: 5px;
+            margin: 1.5rem 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: var(--success);
+            width: 0%;
+            transition: width 0.5s;
+        }
+        
+        /* التذييل */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent);
+            margin-top: 0.5rem;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* تأثيرات التمرير */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s, transform 0.5s;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* علامات التبويب */
+        .tabs {
+            display: flex;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .tab {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            border-bottom: 3px solid var(--accent);
+            color: var(--accent);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* شارات التقدم */
+        .badge {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- الترويسة -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">English<span>AS</span></div>
+                <div class="mobile-menu">☰</div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#basics">أساسيات اللغة</a></li>
+                        <li><a href="#common">كلمات شائعة</a></li>
+                        <li><a href="#programmers">لغة المبرمجين</a></li>
+                        <li><a href="#plans">خطط التعلم</a></li>
+                        <li><a href="#quiz">الاختبارات</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم البطل -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>تعلم الإنجليزية للمبرمجين والهاكرز</h1>
+            <p>موقع متخصص لتعلم اللغة الإنجليزية مع التركيز على المصطلحات التقنية والمفردات المستخدمة في عالم البرمجة والأمن السيبراني</p>
+            <a href="#plans" class="btn">ابدأ رحلتك التعليمية الآن</a>
+        </div>
+    </section>
+
+    <!-- خطط التعلم -->
+    <section id="plans">
+        <div class="container">
+            <h2 class="section-title">خطط التعلم المنظمة</h2>
+            <p style="text-align: center; margin-bottom: 2rem;">اختر الخطة المناسبة لك وابدأ رحلتك في تعلم الإنجليزية التقنية</p>
+            
+            <div class="learning-plans">
+                <div class="plan fade-in">
+                    <div class="plan-header">
+                        <h3>الخطة المكثفة (15 يوم)</h3>
+                        <p>لمن يريد تعلم سريع ومركز</p>
+                    </div>
+                    <div class="plan-body">
+                        <div class="plan-price">مجاني</div>
+                        <ul class="plan-features">
+                            <li><i class="fas fa-check"></i> أساسيات اللغة الإنجليزية في 5 أيام</li>
+                            <li><i class="fas fa-check"></i> 200 كلمة تقنية شائعة</li>
+                            <li><i class="fas fa-check"></i> جمل برمجية مستخدمة يومياً</li>
+                            <li><i class="fas fa-check"></i> اختبارين أسبوعيين</li>
+                            <li><i class="fas fa-check"></i> شهادة إتمام</li>
+                        </ul>
+                        <button class="btn btn-secondary" style="width: 100%;" onclick="selectPlan(15)">اختر هذه الخطة</button>
+                    </div>
+                </div>
+                
+                <div class="plan popular fade-in">
+                    <div class="plan-header">
+                        <h3>الخطة الشاملة (30 يوم)</h3>
+                        <p>الأكثر شيوعاً - تعلم متكامل</p>
+                    </div>
+                    <div class="plan-body">
+                        <div class="plan-price">مجاني</div>
+                        <ul class="plan-features">
+                            <li><i class="fas fa-check"></i> كل مزايا الخطة المكثفة</li>
+                            <li><i class="fas fa-check"></i +> 500 كلمة وجملة تقنية</li>
+                            <li><i class="fas fa-check"></i> محادثات برمجية متقدمة</li>
+                            <li><i class="fas fa-check"></i> 4 اختبارات أسبوعية</li>
+                            <li><i class="fas fa-check"></i> تمارين تفاعلية يومية</li>
+                            <li><i class="fas fa-check"></i> نصائح لاستخدام اللغة في العمل</li>
+                            <li><i class="fas fa-check"></i> شهادة معتمدة</li>
+                        </ul>
+                        <button class="btn" style="width: 100%;" onclick="selectPlan(30)">اختر هذه الخطة</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- أساسيات اللغة -->
+    <section id="basics">
+        <div class="container">
+            <h2 class="section-title">أساسيات اللغة الإنجليزية</h2>
+            
+            <div class="tabs">
+                <div class="tab active" data-tab="prepositions">حروف الجر</div>
+                <div class="tab" data-tab="sentence-structure">تركيب الجمل</div>
+                <div class="tab" data-tab="tenses">الأزمنة</div>
+                <div class="tab" data-tab="questions">الأسئلة الشائعة</div>
+            </div>
+            
+            <div class="tab-content active" id="prepositions">
+                <div class="cards">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>حروف الجر الأساسية</h3>
+                        </div>
+                        <div class="card-body">
+                            <table>
+                                <tr>
+                                    <th>حرف الجر</th>
+                                    <th>الاستخدام</th>
+                                    <th>مثال</th>
+                                </tr>
+                                <tr>
+                                    <td>in</td>
+                                    <td>للمكان المغلق والزمان</td>
+                                    <td>I work in an office</td>
+                                </tr>
+                                <tr>
+                                    <td>on</td>
+                                    <td>للسطح والتواريخ</td>
+                                    <td>The file is on the desktop</td>
+                                </tr>
+                                <tr>
+                                    <td>at</td>
+                                    <td>للمواقع الدقيقة والوقت</td>
+                                    <td>Meet me at the server room</td>
+                                </tr>
+                                <tr>
+                                    <td>by</td>
+                                    <td>للعامل والوسيلة</td>
+                                    <td>This code was written by Ahmed</td>
+                                </tr>
+                                <tr>
+                                    <td>with</td>
+                                    <td>للمصاحبة والأدوات</td>
+                                    <td>Fix the bug with this tool</td>
+                                </tr>
+                                <tr>
+                                    <td>for</td>
+                                    <td>للغرض والمدة</td>
+                                    <td>This function is for validation</td>
+                                </tr>
+                                <tr>
+                                    <td>from</td>
+                                    <td>للمصدر والبداية</td>
+                                    <td>I received an email from the client</td>
+                                </tr>
+                                <tr>
+                                    <td>to</td>
+                                    <td>للاتجاه والغاية</td>
+                                    <td>Send the data to the server</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>حروف الجر التقنية</h3>
+                        </div>
+                        <div class="card-body">
+                            <ul>
+                                <li><strong>through</strong> - خلال: The data passes through the firewall</li>
+                                <li><strong>across</strong> - عبر: We deployed the app across multiple servers</li>
+                                <li><strong>between</strong> - بين: The connection between client and server</li>
+                                <li><strong>among</strong> - بين (أكثر من اثنين): Share the file among team members</li>
+                                <li><strong>within</strong> - داخل: Find the error within the codebase</li>
+                                <li><strong>without</strong> - بدون: The app cannot run without dependencies</li>
+                                <li><strong>according to</strong> - وفقاً ل: According to the documentation</li>
+                                <li><strong>due to</strong> - بسبب: The outage was due to a network failure</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="sentence-structure">
+                <div class="card">
+                    <div class="card-body">
+                        <h3>تركيب الجملة الإنجليزية الأساسية</h3>
+                        <p>الجملة الإنجليزية تتكون عادة من: فاعل + فعل + مفعول (Subject + Verb + Object)</p>
+                        
+                        <h4 style="margin-top: 1.5rem;">أمثلة على الجمل البسيطة:</h4>
+                        <ul>
+                            <li>I write code. - أنا أكتب كود.</li>
+                            <li>She fixes bugs. - هي تصلح الأخطاء.</li>
+                            <li>We learn programming. - نحن نتعلم البرمجة.</li>
+                            <li>The developer created an application. - المطور أنشأ تطبيقاً.</li>
+                        </ul>
+                        
+                        <h4 style="margin-top: 1.5rem;">جمل تقنية:</h4>
+                        <ul>
+                            <li>The algorithm processes the data efficiently. - الخوارزمية تعالج البيانات بكفاءة.</li>
+                            <li>Our team deployed the new feature yesterday. - فريقنا نشر الميزة الجديدة أمس.</li>
+                            <li>The database stores user information securely. - قاعدة البيانات تخزن معلومات المستخدمين بأمان.</li>
+                            <li>This function returns a calculated value. - هذه الدالة ترجع قيمة محسوبة.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="tenses">
+                <div class="cards">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>الأزمنة الأساسية</h3>
+                        </div>
+                        <div class="card-body">
+                            <ul>
+                                <li><strong>المضارع البسيط:</strong> I code every day. - أكتب كود كل يوم.</li>
+                                <li><strong>المضارع المستمر:</strong> I am coding now. - أكتب كود الآن.</li>
+                                <li><strong>الماضي البسيط:</strong> I coded yesterday. - كتبت كود أمس.</li>
+                                <li><strong>المستقبل البسيط:</strong> I will code tomorrow. - سأكتب كود غداً.</li>
+                                <li><strong>Present Perfect:</strong> I have coded for 5 years. - أكتب كود منذ 5 سنوات.</li>
+                                <li><strong>Past Continuous:</strong> I was coding when you called. - كنت أكتب كود عندما اتصلت.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>أمثلة تقنية على الأزمنة</h3>
+                        </div>
+                        <div class="card-body">
+                            <ul>
+                                <li><strong>المضارع البسيط:</strong> The server handles requests. - الخادم يتعامل مع الطلبات.</li>
+                                <li><strong>المضارع المستمر:</strong> We are debugging the issue. - نحن نصَحح المشكلة.</li>
+                                <li><strong>الماضي البسيط:</strong> The team released the update last week. - الفريق أصدر التحديث الأسبوع الماضي.</li>
+                                <li><strong>المستقبل البسيط:</strong> We will migrate the database next month. - سننقل قاعدة البيانات الشهر القادم.</li>
+                                <li><strong>Present Perfect:</strong> I have worked on three projects this year. - عملت على ثلاثة مشاريع هذا العام.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="questions">
+                <div class="card">
+                    <div class="card-body">
+                        <h3>الأسئلة الشائعة في بيئة العمل</h3>
+                        
+                        <h4 style="margin-top: 1.5rem;">أسئلة تقنية:</h4>
+                        <ul>
+                            <li>How does this algorithm work? - كيف تعمل هذه الخوارزمية؟</li>
+                            <li>What is the purpose of this function? - ما هو الغرض من هذه الدالة؟</li>
+                            <li>When will the deployment be completed? - متى سيكتمل النشر؟</li>
+                            <li>Why is the application crashing? - لماذا يتعطل التطبيق؟</li>
+                            <li>Where are the log files stored? - أين يتم تخزين ملفات السجلات؟</li>
+                            <li>Who is responsible for the backend? - من المسؤول عن الواجهة الخلفية؟</li>
+                            <li>Which programming language should we use? - أي لغة برمجة يجب أن نستخدم؟</li>
+                            <li>How many users can the system handle? - كم عدد المستخدمين الذين يمكن للنظام التعامل معهم؟</li>
+                        </ul>
+                        
+                        <h4 style="margin-top: 1.5rem;">أسئلة اجتماعية في العمل:</h4>
+                        <ul>
+                            <li>Could you help me with this code review? - هل يمكنك مساعدتي في مراجعة هذا الكود؟</li>
+                            <li>Would you like to pair program on this feature? - هل تريد البرمجة الزوجية على هذه الميزة؟</li>
+                            <li>What do you think about this approach? - ما رأيك في هذا النهج؟</li>
+                            <li>Can we schedule a meeting to discuss this? - هل يمكننا جدولة اجتماع لمناقشة هذا؟</li>
+                            <li>Have you tested the latest build? - هل جربت البنية الأخيرة؟</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الكلمات الشائعة -->
+    <section id="common" class="programmer-section">
+        <div class="container">
+            <h2 class="section-title">الكلمات والجمل الشائعة</h2>
+            
+            <div class="tabs">
+                <div class="tab active" data-tab="common-words">كلمات شائعة</div>
+                <div class="tab" data-tab="common-phrases">جمل شائعة</div>
+                <div class="tab" data-tab="debugging">جمل تصحيح الأخطاء</div>
+            </div>
+            
+            <div class="tab-content active" id="common-words">
+                <div class="cards">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>كلمات أساسية في البرمجة</h3>
+                        </div>
+                        <div class="card-body">
+                            <table>
+                                <tr>
+                                    <th>الكلمة</th>
+                                    <th>المعنى</th>
+                                </tr>
+                                <tr>
+                                    <td>Algorithm</td>
+                                    <td>خوارزمية</td>
+                                </tr>
+                                <tr>
+                                    <td>Variable</td>
+                                    <td>متغير</td>
+                                </tr>
+                                <tr>
+                                    <td>Function</td>
+                                    <td>دالة</td>
+                                </tr>
+                                <tr>
+                                    <td>Loop</td>
+                                    <td>حلقة</td>
+                                </tr>
+                                <tr>
+                                    <td>Condition</td>
+                                    <td>شرط</td>
+                                </tr>
+                                <tr>
+                                    <td>Debug</td>
+                                    <td>تصحيح الأخطاء</td>
+                                </tr>
+                                <tr>
+                                    <td>Compile</td>
+                                    <td>ترجمة الكود</td>
+                                </tr>
+                                <tr>
+                                    <td>Execute</td>
+                                    <td>تنفيذ</td>
+                                </tr>
+                                <tr>
+                                    <td>Repository</td>
+                                    <td>مستودع</td>
+                                </tr>
+                                <tr>
+                                    <td>Branch</td>
+                                    <td>فرع</td>
+                                </tr>
+                                <tr>
+                                    <td>Commit</td>
+                                    <td>إيداع</td>
+                                </tr>
+                                <tr>
+                                    <td>Merge</td>
+                                    <td>دمج</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>كلمات تقنية متقدمة</h3>
+                        </div>
+                        <div class="card-body">
+                            <table>
+                                <tr>
+                                    <th>الكلمة</th>
+                                    <th>المعنى</th>
+                                </tr>
+                                <tr>
+                                    <td>Framework</td>
+                                    <td>إطار عمل</td>
+                                </tr>
+                                <tr>
+                                    <td>Library</td>
+                                    <td>مكتبة</td>
+                                </tr>
+                                <tr>
+                                    <td>API</td>
+                                    <td>واجهة برمجة التطبيقات</td>
+                                </tr>
+                                <tr>
+                                    <td>Endpoint</td>
+                                    <td>نقطة نهاية</td>
+                                </tr>
+                                <tr>
+                                    <td>Middleware</td>
+                                    <td>برمجية وسيطة</td>
+                                </tr>
+                                <tr>
+                                    <td>Containerization</td>
+                                    <td>الحاوية</td>
+                                </tr>
+                                <tr>
+                                    <td>Microservices</td>
+                                    <td>الخدمات المصغرة</td>
+                                </tr>
+                                <tr>
+                                    <td>DevOps</td>
+                                    <td>مطورو العمليات</td>
+                                </tr>
+                                <tr>
+                                    <td>Agile</td>
+                                    <td>طريقة تطوير مرنة</td>
+                                </tr>
+                                <tr>
+                                    <td>Scalability</td>
+                                    <td>قابلية التوسع</td>
+                                </tr>
+                                <tr>
+                                    <td>Maintainability</td>
+                                    <td>قابلية الصيانة</td>
+                                </tr>
+                                <tr>
+                                    <td>Refactoring</td>
+                                    <td>إعادة الهيكلة</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="common-phrases">
+                <div class="card">
+                    <div class="card-body">
+                        <h3>جمل شائعة في بيئة العمل</h3>
+                        
+                        <h4 style="margin-top: 1.5rem;">جمل تقنية:</h4>
+                        <ul>
+                            <li>I need to refactor this code. - أحتاج إعادة هيكلة هذا الكود.</li>
+                            <li>Let me debug this issue. - دعني أصحح هذه المشكلة.</li>
+                            <li>This function returns a value. - هذه الدالة ترجع قيمة.</li>
+                            <li>We should optimize the algorithm. - يجب أن نُحسّن الخوارزمية.</li>
+                            <li>The server is down. - الخادم معطل.</li>
+                            <li>I'll push the code to the repository. - سأرفع الكود إلى المستودع.</li>
+                            <li>We need to handle the exception. - نحتاج معالجة الاستثناء.</li>
+                            <li>Let's create a new branch for this feature. - لننشئ فرعاً جديداً لهذه الميزة.</li>
+                            <li>The build failed due to compilation errors. - فشلت البنية بسبب أخطاء الترجمة.</li>
+                            <li>We should write unit tests for this module. - يجب أن نكتب اختبارات وحدة لهذه الوحدة.</li>
+                        </ul>
+                        
+                        <h4 style="margin-top: 1.5rem;">جمل اجتماعية في العمل:</h4>
+                        <ul>
+                            <li>Could you review my pull request? - هل يمكنك مراجعة طلب السحب الخاص بي؟</li>
+                            <li>I'll be available for a call in 10 minutes. - سأكون متاحاً لمكالمة خلال 10 دقائق.</li>
+                            <li>Let's sync up on the project status. - دعنا نتزامن حول حالة المشروع.</li>
+                            <li>I'm blocked on this task. - أنا عالق في هذه المهمة.</li>
+                            <li>What's the ETA for this feature? - ما هو الوقت المتوقع لانتهاء هذه الميزة؟</li>
+                            <li>Can you walk me through the codebase? - هل يمكنك أن ترشدني خلال قاعدة الكود؟</li>
+                            <li>I'll follow up with an email. - سأتابع برسالة بريد إلكتروني.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="debugging">
+                <div class="card">
+                    <div class="card-body">
+                        <h3>جمل تصحيح الأخطاء والاستكشاف</h3>
+                        
+                        <h4 style="margin-top: 1.5rem;">جمل لوصف المشاكل:</h4>
+                        <ul>
+                            <li>The application is throwing a null pointer exception. - التطبيق يرمي استثناء مؤشر فارغ.</li>
+                            <li>There's a memory leak in the service. - هناك تسرب ذاكرة في الخدمة.</li>
+                            <li>The database connection is timing out. - اتصال قاعدة البيانات ينتهي وقته.</li>
+                            <li>The API is returning a 500 internal server error. - واجهة برمجة التطبيقات ترجع خطأ خادم داخلي 500.</li>
+                            <li>The UI is not rendering correctly on mobile devices. - واجهة المستخدم لا تعرض بشكل صحيح على الأجهزة المحمولة.</li>
+                            <li>The function is not handling edge cases properly. - الدالة لا تتعامل مع الحالات الطرفية بشكل صحيح.</li>
+                            <li>We're experiencing performance degradation under load. - نواجه تدهوراً في الأداء تحت الحمل.</li>
+                        </ul>
+                        
+                        <h4 style="margin-top: 1.5rem;">جمل لحل المشاكل:</h4>
+                        <ul>
+                            <li>Let me add some logging to debug this issue. - دعني أضيف بعض التسجيل لتصحيح هذه المشكلة.</li>
+                            <li>I'll run the profiler to identify the bottleneck. - سأشغل المُحلّل لتحديد نقطة الاختناق.</li>
+                            <li>We need to add input validation to prevent this error. - نحتاج إضافة التحقق من المدخلات لمنع هذا الخطأ.</li>
+                            <li>I'll roll back to the previous stable version. - سأرجع إلى النسخة المستقرة السابقة.</li>
+                            <li>Let's check the server logs for more details. - دعنا نتحقق من سجلات الخادم لمزيد من التفاصيل.</li>
+                            <li>I'll create a hotfix for this critical bug. - سأنشئ إصلاحاً عاجلاً لهذا الخطأ الحرج.</li>
+                            <li>We should add more test cases to cover this scenario. - يجب أن نضيف المزيد من حالات الاختبار لتغطية هذا السيناريو.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- لغة المبرمجين والهاكرز -->
+    <section id="programmers">
+        <div class="container">
+            <h2 class="section-title">لغة المبرمجين والهاكرز</h2>
+            
+            <div class="tabs">
+                <div class="tab active" data-tab="cybersecurity">مصطلحات الأمن السيبراني</div>
+                <div class="tab" data-tab="advanced-phrases">جمل متقدمة</div>
+                <div class="tab" data-tab="code-examples">أمثلة برمجية</div>
+            </div>
+            
+            <div class="tab-content active" id="cybersecurity">
+                <div class="cards">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>مصطلحات الأمن السيبراني</h3>
+                        </div>
+                        <div class="card-body">
+                            <table>
+                                <tr>
+                                    <th>المصطلح</th>
+                                    <th>المعنى</th>
+                                </tr>
+                                <tr>
+                                    <td>Vulnerability</td>
+                                    <td>ثغرة أمنية</td>
+                                </tr>
+                                <tr>
+                                    <td>Exploit</td>
+                                    <td>استغلال الثغرة</td>
+                                </tr>
+                                <tr>
+                                    <td>Penetration Testing</td>
+                                    <td>اختبار الاختراق</td>
+                                </tr>
+                                <tr>
+                                    <td>Firewall</td>
+                                    <td>جدار ناري</td>
+                                </tr>
+                                <tr>
+                                    <td>Encryption</td>
+                                    <td>تشفير</td>
+                                </tr>
+                                <tr>
+                                    <td>Malware</td>
+                                    <td>برمجية خبيثة</td>
+                                </tr>
+                                <tr>
+                                    <td>Phishing</td>
+                                    <td>التصيد الاحتيالي</td>
+                                </tr>
+                                <tr>
+                                    <td>Zero-day</td>
+                                    <td>ثغرة يوم الصفر</td>
+                                </tr>
+                                <tr>
+                                    <td>Ransomware</td>
+                                    <td>برنامج الفدية</td>
+                                </tr>
+                                <tr>
+                                    <td>DDoS Attack</td>
+                                    <td>هجوم الحرمان من الخدمة</td>
+                                </tr>
+                                <tr>
+                                    <td>SQL Injection</td>
+                                    <td>حقن SQL</td>
+                                </tr>
+                                <tr>
+                                    <td>Two-Factor Authentication</td>
+                                    <td>المصادقة الثنائية</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>مصطلحات الهاكرز الأخلاقيين</h3>
+                        </div>
+                        <div class="card-body">
+                            <table>
+                                <tr>
+                                    <th>المصطلح</th>
+                                    <th>المعنى</th>
+                                </tr>
+                                <tr>
+                                    <td>White Hat Hacker</td>
+                                    <td>هاكر أخلاقي</td>
+                                </tr>
+                                <tr>
+                                    <td>Black Hat Hacker</td>
+                                    <td>هاكر غير أخلاقي</td>
+                                </tr>
+                                <tr>
+                                    <td>Grey Hat Hacker</td>
+                                    <td>هاكر رمادي</td>
+                                </tr>
+                                <tr>
+                                    <td>Social Engineering</td>
+                                    <td>الهندسة الاجتماعية</td>
+                                </tr>
+                                <tr>
+                                    <td>Payload</td>
+                                    <td>الحمولة</td>
+                                </tr>
+                                <tr>
+                                    <td>Backdoor</td>
+                                    <td>الباب الخلفي</td>
+                                </tr>
+                                <tr>
+                                    <td>Rootkit</td>
+                                    <td>أدوات الجذر</td>
+                                </tr>
+                                <tr>
+                                    <td>Botnet</td>
+                                    <td>شبكة الروبوتات</td>
+                                </tr>
+                                <tr>
+                                    <td>Keylogger</td>
+                                    <td>مسجل لوحة المفاتيح</td>
+                                </tr>
+                                <tr>
+                                    <td>Pen Test</td>
+                                    <td>اختبار الاختراق</td>
+                                </tr>
+                                <tr>
+                                    <td>Red Team</td>
+                                    <td>الفريق الأحمر</td>
+                                </tr>
+                                <tr>
+                                    <td>Blue Team</td>
+                                    <td>الفريق الأزرق</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="advanced-phrases">
+                <div class="card">
+                    <div class="card-body">
+                        <h3>جمل تقنية متقدمة</h3>
+                        
+                        <h4 style="margin-top: 1.5rem;">جمل أمنية:</h4>
+                        <ul>
+                            <li>The API endpoint is returning a 404 error. - نقطة نهاية API ترجع خطأ 404.</li>
+                            <li>We need to sanitize the user input. - نحتاج تطهير مدخلات المستخدم.</li>
+                            <li>The database query is taking too long. - استعلام قاعدة البيانات يستغرق وقتاً طويلاً.</li>
+                            <li>Let's implement two-factor authentication. - دعنا ننفذ المصادقة الثنائية.</li>
+                            <li>The buffer overflow vulnerability needs to be patched. - يجب تصحيح ثغرة تجاوز سعة المخزن المؤقت.</li>
+                            <li>We should encrypt sensitive data at rest and in transit. - يجب أن نشفر البيانات الحساسة في حالة السكون وأثناء النقل.</li>
+                            <li>The penetration test revealed several critical vulnerabilities. - اختبار الاختراق كشف عدة ثغرات حرجة.</li>
+                            <li>We need to update the SSL certificates before they expire. - نحتاج تحديث شهادات SSL قبل انتهاء صلاحيتها.</li>
+                        </ul>
+                        
+                        <h4 style="margin-top: 1.5rem;">جمل تقنية متقدمة:</h4>
+                        <ul>
+                            <li>The microservices architecture improved our scalability. - بنية الخدمات المصغرة حسنت قابلية التوسع لدينا.</li>
+                            <li>We're using containerization to streamline our deployment process. - نستخدم الحاويات لتبسيط عملية النشر لدينا.</li>
+                            <li>The continuous integration pipeline automatically runs tests on each commit. - خط أنابيب التكامل المستمر يشغل الاختبارات تلقائياً مع كل إيداع.</li>
+                            <li>We need to refactor the monolith into smaller services. - نحتاج إعادة هيكلة التطبيق الكبير إلى خدمات أصغر.</li>
+                            <li>The algorithm's time complexity is O(n log n). - التعقيد الزمني للخوارزمية هو O(n log n).</li>
+                            <li>We should implement caching to reduce database load. - يجب أن ننفذ التخزين المؤقت لتقليل حمل قاعدة البيانات.</li>
+                            <li>The load balancer distributes traffic across multiple servers. - موزع الحمل يوزع الحركة عبر خوادم متعددة.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="code-examples">
+                <div class="card">
+                    <div class="card-body">
+                        <h3>أمثلة برمجية مع شرح بالإنجليزية</h3>
+                        
+                        <div class="code-block">
+                            <span class="code-comment">// Function to check if a number is prime</span><br>
+                            <span class="code-keyword">function</span> isPrime(n) {<br>
+                            &nbsp;&nbsp;<span class="code-keyword">if</span> (n <= 1) <span class="code-keyword">return</span> <span class="code-keyword">false</span>;<br>
+                            &nbsp;&nbsp;<span class="code-keyword">for</span> (<span class="code-keyword">let</span> i = 2; i < n; i++) {<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> (n % i === 0) <span class="code-keyword">return</span> <span class="code-keyword">false</span>;<br>
+                            &nbsp;&nbsp;}<br>
+                            &nbsp;&nbsp;<span class="code-keyword">return</span> <span class="code-keyword">true</span>;<br>
+                            }<br><br>
+                            <span class="code-comment">// Call the function and log the result</span><br>
+                            console.log(isPrime(17)); <span class="code-comment">// Output: true</span>
+                        </div>
+                        
+                        <div class="code-block" style="margin-top: 2rem;">
+                            <span class="code-comment">// Example of API endpoint with error handling</span><br>
+                            <span class="code-keyword">app</span>.<span class="code-keyword">get</span>('/api/users/:id', <span class="code-keyword">async</span> (req, res) => {<br>
+                            &nbsp;&nbsp;<span class="code-keyword">try</span> {<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">const</span> userId = req.params.id;<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> (!isValidId(userId)) {<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> res.status(400).json({ error: <span class="code-string">'Invalid user ID'</span> });<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">const</span> user = <span class="code-keyword">await</span> User.findById(userId);<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> (!user) {<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> res.status(404).json({ error: <span class="code-string">'User not found'</span> });<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;res.json(user);<br>
+                            &nbsp;&nbsp;} <span class="code-keyword">catch</span> (error) {<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;console.error(<span class="code-string">'Error fetching user:'</span>, error);<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;res.status(500).json({ error: <span class="code-string">'Internal server error'</span> });<br>
+                            &nbsp;&nbsp;}<br>
+                            });
+                        </div>
+                        
+                        <div class="code-block" style="margin-top: 2rem;">
+                            <span class="code-comment">// Example of SQL injection vulnerable code</span><br>
+                            <span class="code-comment">// UNSAFE: Concatenating user input directly into query</span><br>
+                            <span class="code-keyword">const</span> query = <span class="code-string">"SELECT * FROM users WHERE username = '"</span> + username + <span class="code-string">"'"</span>;<br><br>
+                            <span class="code-comment">// SAFE: Using parameterized queries</span><br>
+                            <span class="code-keyword">const</span> query = <span class="code-string">"SELECT * FROM users WHERE username = ?"</span>;<br>
+                            <span class="code-keyword">const</span> result = <span class="code-keyword">await</span> db.execute(query, [username]);
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الاختبارات -->
+    <section id="quiz" class="programmer-section">
+        <div class="container">
+            <h2 class="section-title">الاختبارات الأسبوعية</h2>
+            <p style="text-align: center; margin-bottom: 2rem;">اختبر معرفتك باللغة الإنجليزية التقنية من خلال هذه الاختبارات التفاعلية</p>
+            
+            <div class="quiz-container fade-in">
+                <h3>الاختبار الأسبوعي - المستوى الأساسي</h3>
+                <p>اختر الإجابة الصحيحة لكل سؤال:</p>
+                
+                <div class="progress-bar">
+                    <div class="progress" id="quiz-progress" style="width: 0%"></div>
+                </div>
+                
+                <div class="question" id="question-1">
+                    <h4>سؤال 1: ما معنى كلمة "Algorithm"؟</h4>
+                    <div class="options">
+                        <div class="option" data-correct="true">خوارزمية</div>
+                        <div class="option">متغير</div>
+                        <div class="option">دالة</div>
+                        <div class="option">شرط</div>
+                    </div>
+                </div>
+                
+                <div class="question" id="question-2">
+                    <h4>سؤال 2: ما الترجمة الصحيحة للجملة "I need to debug this issue"؟</h4>
+                    <div class="options">
+                        <div class="option">أحتاج إلى ترجمة هذه المشكلة</div>
+                        <div class="option" data-correct="true">أحتاج إلى تصحيح هذه المشكلة</div>
+                        <div class="option">أحتاج إلى تحميل هذه المشكلة</div>
+                        <div class="option">أحتاج إلى تحسين هذه المشكلة</div>
+                    </div>
+                </div>
+                
+                <div class="question" id="question-3">
+                    <h4>سؤال 3: ما حرف الجر المناسب في الجملة "Send the data ______ the server"؟</h4>
+                    <div class="options">
+                        <div class="option">in</div>
+                        <div class="option">on</div>
+                        <div class="option" data-correct="true">to</div>
+                        <div class="option">by</div>
+                    </div>
+                </div>
+                
+                <div class="question" id="question-4">
+                    <h4>سؤال 4: ما معنى مصطلح "Vulnerability" في مجال الأمن السيبراني؟</h4>
+                    <div class="options">
+                        <div class="option">هجوم</div>
+                        <div class="option">تشفير</div>
+                        <div class="option" data-correct="true">ثغرة أمنية</div>
+                        <div class="option">جدار ناري</div>
+                    </div>
+                </div>
+                
+                <div class="question" id="question-5">
+                    <h4>سؤال 5: ما الترجمة الصحيحة للجملة "The API endpoint is returning a 404 error"؟</h4>
+                    <div class="options">
+                        <div class="option">نقطة نهاية API ترجع خطأ 500</div>
+                        <div class="option">نقطة نهاية API ترجع خطأ 200</div>
+                        <div class="option" data-correct="true">نقطة نهاية API ترجع خطأ 404</div>
+                        <div class="option">نقطة نهاية API ترجع خطأ 302</div>
+                    </div>
+                </div>
+                
+                <button class="btn" id="submit-quiz" style="width: 100%; margin-top: 1.5rem;">تقديم الإجابات</button>
+                
+                <div id="quiz-result" style="display: none; margin-top: 1.5rem; padding: 1rem; background: var(--light); border-radius: 5px; text-align: center;">
+                    <h3>نتيجة الاختبار</h3>
+                    <p id="score-message"></p>
+                    <button class="btn btn-secondary" id="retry-quiz" style="margin-top: 1rem;">إعادة الاختبار</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>عن الموقع</h3>
+                    <p>English AS هو موقع متخصص لتعلم اللغة الإنجليزية للمبرمجين والمهتمين بمجال الأمن السيبراني، مع التركيز على المصطلحات التقنية والمفردات المستخدمة في هذا المجال.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul style="list-style: none;">
+                        <li><a href="#home" style="color: #ccc; text-decoration: none;">الرئيسية</a></li>
+                        <li><a href="#basics" style="color: #ccc; text-decoration: none;">أساسيات اللغة</a></li>
+                        <li><a href="#common" style="color: #ccc; text-decoration: none;">كلمات شائعة</a></li>
+                        <li><a href="#programmers" style="color: #ccc; text-decoration: none;">لغة المبرمجين</a></li>
+                        <li><a href="#plans" style="color: #ccc; text-decoration: none;">خطط التعلم</a></li>
+                        <li><a href="#quiz" style="color: #ccc; text-decoration: none;">الاختبارات</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>اتصل بنا</h3>
+                    <p>للاستفسارات أو المقترحات، يمكنك التواصل معنا عبر الموقع الشخصي:</p>
+                    <p>https://alambrator100k.github.io/as/</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2025 English AS. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // القائمة المتنقلة
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('show');
+        });
+        
+        // تأثيرات التمرير
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInOnScroll = function() {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', fadeInOnScroll);
+        window.addEventListener('load', fadeInOnScroll);
+        
+        // إغلاق القائمة عند النقر على رابط
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('nav ul').classList.remove('show');
+            });
+        });
+        
+        // علامات التبويب
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // إزالة النشاط من جميع العلامات والمحتويات
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // إضافة النشاط للعلامة والمحتوى المحدد
+                tab.classList.add('active');
+                const tabId = tab.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // اختيار خطة التعلم
+        function selectPlan(days) {
+            alert(`تهانينا! لقد اخترت خطة التعلم ${days} يوم. سيتم توجيهك إلى لوحة التعلم الآن.`);
+            // في التطبيق الحقيقي، هنا سيتم توجيه المستخدم إلى صفحة التعلم
+        }
+        
+        // الاختبار التفاعلي
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                // إزالة التحديد من جميع الخيارات في نفس السؤال
+                const question = this.closest('.question');
+                question.querySelectorAll('.option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                // تحديد الخيار الحالي
+                this.classList.add('selected');
+                
+                // تحديث شريط التقدم
+                updateProgressBar();
+            });
+        });
+        
+        function updateProgressBar() {
+            const totalQuestions = document.querySelectorAll('.question').length;
+            let answeredQuestions = 0;
+            
+            document.querySelectorAll('.question').forEach(question => {
+                const selectedOption = question.querySelector('.option.selected');
+                if (selectedOption) {
+                    answeredQuestions++;
+                }
+            });
+            
+            const progress = (answeredQuestions / totalQuestions) * 100;
+            document.getElementById('quiz-progress').style.width = `${progress}%`;
+        }
+        
+        // تقديم الاختبار
+        document.getElementById('submit-quiz').addEventListener('click', function() {
+            let score = 0;
+            const totalQuestions = document.querySelectorAll('.question').length;
+            
+            document.querySelectorAll('.question').forEach(question => {
+                const selectedOption = question.querySelector('.option.selected');
+                if (selectedOption && selectedOption.hasAttribute('data-correct')) {
+                    score++;
+                    selectedOption.style.backgroundColor = 'var(--success)';
+                } else if (selectedOption) {
+                    selectedOption.style.backgroundColor = 'var(--accent)';
+                }
+                
+                // إظهار الإجابة الصحيحة
+                const correctOption = question.querySelector('.option[data-correct="true"]');
+                correctOption.style.backgroundColor = 'var(--success)';
+                correctOption.style.border = '2px solid var(--success)';
+            });
+            
+            // إظهار النتيجة
+            const resultDiv = document.getElementById('quiz-result');
+            const scoreMessage = document.getElementById('score-message');
+            
+            let message = '';
+            if (score === totalQuestions) {
+                message = `ممتاز! لقد حصلت على ${score} من ${totalQuestions}. إتقان رائع للغة الإنجليزية التقنية!`;
+            } else if (score >= totalQuestions * 0.7) {
+                message = `جيد جداً! لقد حصلت على ${score} من ${totalQuestions}. مستواك جيد في اللغة الإنجليزية التقنية.`;
+            } else if (score >= totalQuestions * 0.5) {
+                message = `ليس سيئاً! لقد حصلت على ${score} من ${totalQuestions}. تحتاج إلى مزيد من الممارسة.`;
+            } else {
+                message = `لقد حصلت على ${score} من ${totalQuestions}. ننصحك بمراجعة الدروس قبل إعادة الاختبار.`;
+            }
+            
+            scoreMessage.textContent = message;
+            resultDiv.style.display = 'block';
+            
+            // تعطيل زر التقديم
+            this.disabled = true;
+        });
+        
+        // إعادة الاختبار
+        document.getElementById('retry-quiz').addEventListener('click', function() {
+            // إعادة تعيين الاختبار
+            document.querySelectorAll('.option').forEach(option => {
+                option.classList.remove('selected');
+                option.style.backgroundColor = '';
+                option.style.border = '';
+            });
+            
+            document.getElementById('quiz-progress').style.width = '0%';
+            document.getElementById('quiz-result').style.display = 'none';
+            document.getElementById('submit-quiz').disabled = false;
+        });
+    </script>
+</body>
+</html>
