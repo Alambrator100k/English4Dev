@@ -1,1429 +1,1626 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>English for Programmers - تعلم الإنجليزية للمبرمجين</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        /* أساسيات التصميم */
-        :root {
-            --primary: #2c3e50;
-            --secondary: #3498db;
-            --accent: #e74c3c;
-            --light: #ecf0f1;
-            --dark: #2c3e50;
-            --success: #2ecc71;
-            --warning: #f39c12;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        body {
-            background-color: #f9f9f9;
-            color: #333;
-            line-height: 1.6;
-        }
-        
-        .container {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 15px;
-        }
-        
-        /* التصميم المتجاوب */
-        @media (max-width: 768px) {
-            .container {
-                padding: 0 10px;
-            }
-        }
-        
-        /* الترويسة */
-        header {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-            padding: 1rem 0;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-        
-        .header-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .logo {
-            font-size: 1.8rem;
-            font-weight: bold;
-        }
-        
-        .logo span {
-            color: var(--accent);
-        }
-        
-        nav ul {
-            display: flex;
-            list-style: none;
-        }
-        
-        nav ul li {
-            margin-left: 1.5rem;
-        }
-        
-        nav ul li a {
-            color: white;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-        
-        nav ul li a:hover {
-            color: var(--accent);
-        }
-        
-        .mobile-menu {
-            display: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-        
-        @media (max-width: 768px) {
-            nav ul {
-                display: none;
-                flex-direction: column;
-                position: absolute;
-                top: 70px;
-                left: 0;
-                right: 0;
-                background-color: var(--primary);
-                padding: 1rem;
-                z-index: 100;
-            }
-            
-            nav ul.show {
-                display: flex;
-            }
-            
-            nav ul li {
-                margin: 0.5rem 0;
-            }
-            
-            .mobile-menu {
-                display: block;
-            }
-        }
-        
-        /* قسم البطل */
-        .hero {
-            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.9)), url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
-            background-size: cover;
-            background-position: center;
-            color: white;
-            padding: 5rem 0;
-            text-align: center;
-        }
-        
-        .hero h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-        
-        .hero p {
-            font-size: 1.2rem;
-            max-width: 700px;
-            margin: 0 auto 2rem;
-        }
-        
-        .btn {
-            display: inline-block;
-            background-color: var(--accent);
-            color: white;
-            padding: 0.8rem 1.5rem;
-            border-radius: 5px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: all 0.3s;
-            border: none;
-            cursor: pointer;
-        }
-        
-        .btn:hover {
-            background-color: #c0392b;
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-        
-        .btn-secondary {
-            background-color: var(--secondary);
-        }
-        
-        .btn-secondary:hover {
-            background-color: #2980b9;
-        }
-        
-        /* الأقسام */
-        section {
-            padding: 4rem 0;
-        }
-        
-        .section-title {
-            text-align: center;
-            margin-bottom: 3rem;
-            color: var(--primary);
-            position: relative;
-        }
-        
-        .section-title::after {
-            content: '';
-            display: block;
-            width: 80px;
-            height: 4px;
-            background-color: var(--accent);
-            margin: 0.5rem auto;
-        }
-        
-        /* البطاقات */
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-        
-        .card {
-            background-color: white;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            transition: transform 0.3s;
-        }
-        
-        .card:hover {
-            transform: translateY(-10px);
-        }
-        
-        .card-header {
-            background-color: var(--primary);
-            color: white;
-            padding: 1.5rem;
-            text-align: center;
-        }
-        
-        .card-body {
-            padding: 1.5rem;
-        }
-        
-        .card-body ul {
-            list-style-position: inside;
-            margin-bottom: 1rem;
-        }
-        
-        .card-body li {
-            margin-bottom: 0.5rem;
-        }
-        
-        /* الجداول */
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 1.5rem 0;
-            background-color: white;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-        }
-        
-        th, td {
-            padding: 12px 15px;
-            text-align: right;
-            border-bottom: 1px solid #ddd;
-        }
-        
-        th {
-            background-color: var(--primary);
-            color: white;
-        }
-        
-        tr:hover {
-            background-color: #f5f5f5;
-        }
-        
-        /* قسم المبرمجين */
-        .programmer-section {
-            background-color: var(--light);
-        }
-        
-        .code-block {
-            background-color: #2d2d2d;
-            color: #f8f8f2;
-            padding: 1.5rem;
-            border-radius: 5px;
-            font-family: 'Courier New', monospace;
-            margin: 1.5rem 0;
-            overflow-x: auto;
-        }
-        
-        .code-comment {
-            color: #75715e;
-        }
-        
-        .code-keyword {
-            color: #f92672;
-        }
-        
-        .code-string {
-            color: #e6db74;
-        }
-        
-        /* أنظمة التعليم */
-        .learning-plans {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-        
-        .plan {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            transition: all 0.3s;
-            position: relative;
-        }
-        
-        .plan:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
-        }
-        
-        .plan.popular::before {
-            content: 'الأكثر شيوعاً';
-            position: absolute;
-            top: 20px;
-            left: -30px;
-            background: var(--accent);
-            color: white;
-            padding: 5px 30px;
-            transform: rotate(-45deg);
-            font-size: 0.8rem;
-            z-index: 1;
-        }
-        
-        .plan-header {
-            background: var(--primary);
-            color: white;
-            padding: 1.5rem;
-            text-align: center;
-        }
-        
-        .plan-body {
-            padding: 1.5rem;
-        }
-        
-        .plan-features {
-            list-style: none;
-            margin: 1.5rem 0;
-        }
-        
-        .plan-features li {
-            padding: 0.5rem 0;
-            border-bottom: 1px solid #eee;
-            display: flex;
-            align-items: center;
-        }
-        
-        .plan-features li i {
-            color: var(--success);
-            margin-left: 0.5rem;
-        }
-        
-        .plan-price {
-            text-align: center;
-            font-size: 2rem;
-            font-weight: bold;
-            margin: 1.5rem 0;
-            color: var(--primary);
-        }
-        
-        /* الأسئلة والاختبارات */
-        .quiz-container {
-            background: white;
-            border-radius: 10px;
-            padding: 2rem;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            margin-top: 2rem;
-        }
-        
-        .question {
-            margin-bottom: 1.5rem;
-            padding-bottom: 1.5rem;
-            border-bottom: 1px solid #eee;
-        }
-        
-        .options {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1rem;
-            margin-top: 1rem;
-        }
-        
-        .option {
-            background: var(--light);
-            padding: 1rem;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-        
-        .option:hover {
-            background: var(--secondary);
-            color: white;
-        }
-        
-        .option.selected {
-            background: var(--success);
-            color: white;
-        }
-        
-        .progress-bar {
-            height: 10px;
-            background: #eee;
-            border-radius: 5px;
-            margin: 1.5rem 0;
-            overflow: hidden;
-        }
-        
-        .progress {
-            height: 100%;
-            background: var(--success);
-            width: 0%;
-            transition: width 0.5s;
-        }
-        
-        /* التذييل */
-        footer {
-            background-color: var(--dark);
-            color: white;
-            padding: 3rem 0 1.5rem;
-        }
-        
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-        
-        .footer-section h3 {
-            margin-bottom: 1.5rem;
-            position: relative;
-        }
-        
-        .footer-section h3::after {
-            content: '';
-            display: block;
-            width: 50px;
-            height: 3px;
-            background-color: var(--accent);
-            margin-top: 0.5rem;
-        }
-        
-        .footer-bottom {
-            text-align: center;
-            padding-top: 1.5rem;
-            border-top: 1px solid rgba(255,255,255,0.1);
-        }
-        
-        /* تأثيرات التمرير */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.5s, transform 0.5s;
-        }
-        
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        
-        /* علامات التبويب */
-        .tabs {
-            display: flex;
-            margin-bottom: 2rem;
-            border-bottom: 1px solid #ddd;
-        }
-        
-        .tab {
-            padding: 1rem 1.5rem;
-            cursor: pointer;
-            border-bottom: 3px solid transparent;
-            transition: all 0.3s;
-        }
-        
-        .tab.active {
-            border-bottom: 3px solid var(--accent);
-            color: var(--accent);
-            font-weight: bold;
-        }
-        
-        .tab-content {
-            display: none;
-        }
-        
-        .tab-content.active {
-            display: block;
-        }
-        
-        /* شارات التقدم */
-        .badge {
-            display: inline-block;
-            background: var(--accent);
-            color: white;
-            padding: 0.3rem 0.8rem;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            margin-right: 0.5rem;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English4Dev | تعلم الإنجليزية للمبرمجين</title>
+<meta name="description" content="منصة عربية لتعلم الإنجليزية التقنية للمبرمجين: دروس منظمة، مفردات، ألعاب تفاعلية، وخطط تعلم يومية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6fb; --bg2:#ffffff; --card:#ffffff; --text:#1f2937; --muted:#6b7280;
+  --border:#e5e7eb; --primary:#4f46e5; --primary2:#7c3aed; --accent:#ef4444;
+  --success:#16a34a; --warning:#d97706; --info:#0284c7;
+  --primary-soft:#eef2ff; --shadow:0 4px 18px rgba(15,23,42,.08);
+  --radius:14px; --code-bg:#111827; --code-text:#e5e7eb;
+}
+[data-theme="dark"]{
+  --bg:#0b1220; --bg2:#0f172a; --card:#111c33; --text:#e5e7eb; --muted:#9aa7bd;
+  --border:#24314d; --primary:#818cf8; --primary2:#a78bfa; --accent:#f87171;
+  --success:#4ade80; --warning:#fbbf24; --info:#38bdf8;
+  --primary-soft:#1e2547; --shadow:0 4px 18px rgba(0,0,0,.4);
+  --code-bg:#0a0f1e; --code-text:#d1d5db;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Cairo',system-ui,Tahoma,Arial,sans-serif;
+  background:var(--bg); color:var(--text); line-height:1.7;
+  transition:background .3s,color .3s;
+}
+.container{max-width:1180px;margin:0 auto;padding:0 16px}
+a{color:var(--primary);text-decoration:none}
+button{font-family:inherit}
+.mono{font-family:'JetBrains Mono',monospace;direction:ltr;unicode-bidi:isolate}
+
+/* شريط التنقل */
+.navbar{
+  position:sticky;top:0;z-index:100;background:var(--bg2);
+  border-bottom:1px solid var(--border);box-shadow:0 1px 8px rgba(0,0,0,.05);
+}
+.nav-inner{display:flex;align-items:center;gap:14px;height:60px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.15rem;color:var(--text)}
+.brand svg{width:26px;height:26px}
+.brand b{color:var(--primary)}
+.nav-links{display:flex;gap:2px;margin-inline-start:auto;list-style:none}
+.nav-links a{
+  display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:9px;
+  color:var(--muted);font-weight:600;font-size:.93rem;transition:.2s;
+}
+.nav-links a svg{width:17px;height:17px}
+.nav-links a:hover{color:var(--primary);background:var(--primary-soft)}
+.nav-links a.active{color:var(--primary);background:var(--primary-soft)}
+.icon-btn{
+  background:var(--primary-soft);border:none;color:var(--primary);cursor:pointer;
+  width:38px;height:38px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;transition:.2s;
+}
+.icon-btn:hover{filter:brightness(.95)}
+.icon-btn svg{width:19px;height:19px}
+.burger{display:none}
+
+/* عرض الصفحات */
+.view{display:none;padding:28px 0 40px;min-height:60vh}
+.view.active{display:block;animation:fadeUp .35s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* البطل */
+.hero{
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  border-radius:var(--radius);color:#fff;padding:34px 26px;margin-bottom:22px;
+  display:flex;align-items:center;gap:24px;flex-wrap:wrap;box-shadow:var(--shadow);
+}
+.hero-text{flex:1;min-width:260px}
+.hero h1{font-size:1.7rem;margin-bottom:8px}
+.hero p{opacity:.92;max-width:560px}
+.hero-stats{display:flex;gap:12px;flex-wrap:wrap}
+.stat-pill{
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);
+  border-radius:12px;padding:10px 16px;text-align:center;min-width:86px;
+}
+.stat-pill .num{font-size:1.35rem;font-weight:800;display:block}
+.stat-pill .lbl{font-size:.78rem;opacity:.85}
+
+/* البطاقات والشبكات */
+.grid{display:grid;gap:16px}
+.grid.cols-2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.grid.cols-3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.grid.cols-4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:20px;box-shadow:var(--shadow);
+}
+.card h3{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:1.05rem}
+.card h3 svg{width:20px;height:20px;color:var(--primary)}
+.section-head{display:flex;align-items:center;gap:10px;margin:26px 0 14px;flex-wrap:wrap}
+.section-head h2{font-size:1.35rem}
+.section-head svg{width:24px;height:24px;color:var(--primary)}
+.section-head .spacer{flex:1}
+.muted{color:var(--muted);font-size:.9rem}
+
+/* أزرار */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--primary);color:#fff;border:none;border-radius:10px;
+  padding:10px 20px;font-weight:700;font-size:.95rem;cursor:pointer;transition:.2s;
+}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn svg{width:17px;height:17px}
+.btn.ghost{background:var(--primary-soft);color:var(--primary)}
+.btn.danger{background:var(--accent)}
+.btn.success{background:var(--success)}
+.btn.small{padding:6px 13px;font-size:.85rem;border-radius:8px}
+
+/* شارات */
+.tag{display:inline-flex;align-items:center;gap:4px;background:var(--primary-soft);color:var(--primary);
+  border-radius:20px;padding:2px 10px;font-size:.75rem;font-weight:700}
+.tag svg{width:12px;height:12px}
+
+/* شريط تقدم */
+.pbar{height:9px;background:var(--border);border-radius:6px;overflow:hidden}
+.pbar>div{height:100%;background:linear-gradient(90deg,var(--primary),var(--primary2));border-radius:6px;transition:width .4s}
+
+/* الدروس */
+.unit{margin-bottom:26px}
+.unit-head{
+  display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:var(--radius);
+  background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;margin-bottom:12px;
+}
+.unit-head .u-num{background:rgba(255,255,255,.2);width:38px;height:38px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;flex-shrink:0}
+.lesson{
+  display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--card);
+  border:1px solid var(--border);border-radius:12px;margin-bottom:10px;cursor:pointer;transition:.2s;
+}
+.lesson:hover{border-color:var(--primary);transform:translateX(-3px)}
+.lesson .l-icon{
+  width:42px;height:42px;border-radius:10px;background:var(--primary-soft);color:var(--primary);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.lesson .l-icon svg{width:21px;height:21px}
+.lesson .l-body{flex:1;min-width:0}
+.lesson .l-title{font-weight:700}
+.lesson .l-desc{font-size:.85rem;color:var(--muted)}
+.lesson.done .l-icon{background:var(--success);color:#fff}
+.lesson.locked{opacity:.55;cursor:not-allowed}
+.lesson.locked:hover{transform:none;border-color:var(--border)}
+
+/* نافذة الدرس */
+.modal-back{
+  position:fixed;inset:0;background:rgba(2,6,23,.6);z-index:200;display:none;
+  align-items:flex-start;justify-content:center;padding:24px 14px;overflow-y:auto;
+}
+.modal-back.open{display:flex}
+.modal{
+  background:var(--bg2);border-radius:16px;max-width:760px;width:100%;padding:24px;
+  border:1px solid var(--border);box-shadow:0 20px 60px rgba(0,0,0,.35);margin:auto;
+}
+.modal-head{display:flex;align-items:center;gap-10px;margin-bottom:14px}
+.modal-head h3{flex:1;font-size:1.2rem}
+.word-table{width:100%;border-collapse:collapse;margin:12px 0}
+.word-table th,.word-table td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--border);font-size:.92rem}
+.word-table th{background:var(--primary-soft);color:var(--primary);font-weight:700}
+.word-table tr:hover td{background:var(--primary-soft)}
+.code-block{
+  background:var(--code-bg);color:var(--code-text);border-radius:10px;padding:16px;
+  font-family:'JetBrains Mono',monospace;font-size:.85rem;direction:ltr;text-align:left;
+  overflow-x:auto;margin:12px 0;white-space:pre;line-height:1.6;
+}
+.grammar-box{background:var(--primary-soft);border-radius:10px;padding:14px 16px;margin:10px 0}
+.grammar-box h4{color:var(--primary);margin-bottom:6px}
+.example-line{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--border);flex-wrap:wrap}
+.example-line:last-child{border-bottom:none}
+.example-line .en{font-weight:600}
+.example-line .ar{color:var(--muted);font-size:.88rem}
+.speak-btn{
+  background:none;border:1px solid var(--border);color:var(--primary);cursor:pointer;
+  width:30px;height:30px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.speak-btn:hover{background:var(--primary-soft)}
+.speak-btn svg{width:15px;height:15px}
+
+/* المفردات */
+.vocab-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.search-box{
+  flex:1;min-width:200px;display:flex;align-items:center;gap:8px;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:8px 14px;
+}
+.search-box svg{width:17px;height:17px;color:var(--muted);flex-shrink:0}
+.search-box input{border:none;background:none;color:var(--text);font-family:inherit;font-size:.95rem;outline:none;width:100%}
+.chip{
+  border:1px solid var(--border);background:var(--card);color:var(--muted);border-radius:20px;
+  padding:6px 15px;font-size:.85rem;font-weight:600;cursor:pointer;transition:.2s;
+}
+.chip:hover{border-color:var(--primary);color:var(--primary)}
+.chip.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.word-card{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;
+  display:flex;flex-direction:column;gap:6px;transition:.2s;
+}
+.word-card:hover{border-color:var(--primary);transform:translateY(-2px)}
+.word-card .w-top{display:flex;align-items:center;gap:8px}
+.word-card .w-en{font-weight:800;font-size:1.05rem}
+.word-card .w-ar{color:var(--muted)}
+.word-card .w-ex{font-size:.82rem;color:var(--muted);border-top:1px dashed var(--border);padding-top:6px}
+.word-card .w-ex b{color:var(--text);font-weight:600}
+
+/* الألعاب */
+.game-card{cursor:pointer;text-align:center;transition:.2s}
+.game-card:hover{transform:translateY(-4px);border-color:var(--primary)}
+.game-card .g-icon{
+  width:58px;height:58px;border-radius:14px;margin:0 auto 10px;
+  background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;
+  display:flex;align-items:center;justify-content:center;
+}
+.game-card .g-icon svg{width:28px;height:28px}
+.game-card .g-best{font-size:.78rem;color:var(--muted);margin-top:6px}
+.game-stage{max-width:720px;margin:0 auto}
+.game-hud{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.game-hud .spacer{flex:1}
+.hud-pill{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:5px 14px;font-size:.85rem;font-weight:700;display:flex;align-items:center;gap:6px}
+.hud-pill svg{width:14px;height:14px;color:var(--primary)}
+
+/* بطاقات تعليمية */
+.flashcard{
+  perspective:1000px;height:230px;cursor:pointer;margin:14px 0;
+}
+.flashcard-inner{
+  position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d;
+}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg)}
+.fc-face{
+  position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  padding:20px;text-align:center;border:1px solid var(--border);
+}
+.fc-front{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff}
+.fc-front .fc-word{font-size:2rem;font-weight:800}
+.fc-back{background:var(--card);transform:rotateY(180deg)}
+.fc-back .fc-word{font-size:1.6rem;font-weight:800;color:var(--primary)}
+.fc-back .fc-ex{font-size:.85rem;color:var(--muted)}
+.fc-hint{font-size:.8rem;opacity:.75}
+
+/* اختبار */
+.quiz-q{font-size:1.15rem;font-weight:700;margin:8px 0 16px}
+.quiz-q .mono{font-size:1.05rem}
+.quiz-opts{display:grid;gap:10px}
+.quiz-opt{
+  background:var(--card);border:2px solid var(--border);border-radius:12px;padding:13px 16px;
+  cursor:pointer;text-align:right;font-size:1rem;font-weight:600;color:var(--text);transition:.15s;width:100%;
+}
+.quiz-opt:hover:not(:disabled){border-color:var(--primary)}
+.quiz-opt.correct{border-color:var(--success);background:var(--success);color:#fff}
+.quiz-opt.wrong{border-color:var(--accent);background:var(--accent);color:#fff}
+.quiz-opt:disabled{cursor:default}
+
+/* مطابقة */
+.match-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.match-tile{
+  background:var(--card);border:2px solid var(--border);border-radius:10px;padding:12px 8px;
+  min-height:64px;display:flex;align-items:center;justify-content:center;text-align:center;
+  cursor:pointer;font-weight:700;font-size:.9rem;transition:.2s;user-select:none;
+}
+.match-tile.sel{border-color:var(--primary);background:var(--primary-soft);color:var(--primary)}
+.match-tile.done{border-color:var(--success);background:var(--success);color:#fff;cursor:default}
+.match-tile.err{border-color:var(--accent);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(4px)}75%{transform:translateX(-4px)}}
+
+/* كتابة */
+.type-input{
+  width:100%;padding:14px 16px;border:2px solid var(--border);border-radius:12px;
+  background:var(--card);color:var(--text);font-size:1.2rem;font-family:'JetBrains Mono',monospace;
+  direction:ltr;text-align:left;outline:none;margin:12px 0;
+}
+.type-input:focus{border-color:var(--primary)}
+.type-feedback{min-height:30px;font-weight:700;margin-bottom:8px}
+
+/* ترتيب الجملة */
+.scramble-bank,.scramble-answer{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-radius:12px;margin:10px 0}
+.scramble-bank{background:var(--primary-soft);min-height:64px}
+.scramble-answer{background:var(--card);border:2px dashed var(--border);min-height:64px}
+.scramble-word{
+  background:var(--card);border:1px solid var(--border);border-radius:8px;padding:7px 14px;
+  font-family:'JetBrains Mono',monospace;font-size:.95rem;cursor:pointer;transition:.15s;user-select:none;
+}
+.scramble-word:hover{border-color:var(--primary);color:var(--primary)}
+.scramble-answer .scramble-word{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+/* الكلمة المخفية */
+.hang-letters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0}
+.hang-slot{
+  width:40px;height:50px;border-bottom:3px solid var(--primary);display:flex;align-items:center;
+  justify-content:center;font-size:1.5rem;font-weight:800;font-family:'JetBrains Mono',monospace;color:var(--primary);
+}
+.hang-kb{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;direction:ltr;max-width:560px;margin:0 auto}
+.hang-key{
+  width:38px;height:42px;border-radius:8px;border:1px solid var(--border);background:var(--card);
+  color:var(--text);font-weight:700;font-size:1rem;cursor:pointer;font-family:'JetBrains Mono',monospace;
+}
+.hang-key:hover:not(:disabled){border-color:var(--primary);color:var(--primary)}
+.hang-key:disabled{opacity:.35;cursor:default}
+.hang-key.good{background:var(--success);border-color:var(--success);color:#fff;opacity:1}
+.hang-key.bad{background:var(--accent);border-color:var(--accent);color:#fff;opacity:1}
+.hang-lives{display:flex;gap:5px}
+.hang-lives svg{width:20px;height:20px;color:var(--accent)}
+.hang-lives svg.lost{color:var(--border)}
+
+/* نتيجة لعبة */
+.game-over{text-align:center;padding:26px 10px}
+.game-over .go-icon{width:70px;height:70px;margin:0 auto 12px;color:var(--primary)}
+.game-over .go-icon svg{width:100%;height:100%}
+.game-over h3{font-size:1.4rem;margin-bottom:6px}
+.game-over .go-score{font-size:2rem;font-weight:800;color:var(--primary);margin:8px 0}
+.game-over .go-btns{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+
+/* الخطة */
+.plan-hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.plan-card{border:2px solid var(--border);position:relative;overflow:hidden}
+.plan-card.popular{border-color:var(--primary)}
+.plan-card .ribbon{
+  position:absolute;top:14px;left:-32px;background:var(--accent);color:#fff;font-size:.72rem;
+  font-weight:700;padding:3px 36px;transform:rotate(-45deg);
+}
+.plan-card ul{list-style:none;margin:12px 0}
+.plan-card li{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:.92rem}
+.plan-card li svg{width:16px;height:16px;color:var(--success);flex-shrink:0}
+.day-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin:14px 0}
+.day-cell{
+  aspect-ratio:1;border-radius:10px;border:1px solid var(--border);background:var(--card);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;
+  font-size:.75rem;font-weight:700;transition:.15s;gap:2px;
+}
+.day-cell .d-num{font-size:1rem}
+.day-cell svg{width:15px;height:15px}
+.day-cell.done{background:var(--success);border-color:var(--success);color:#fff}
+.day-cell.today{border-color:var(--primary);border-width:2px;color:var(--primary)}
+.day-cell.future{opacity:.5;cursor:not-allowed}
+.task-line{
+  display:flex;align-items:center;gap:10px;padding:11px 14px;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;margin-bottom:8px;
+}
+.task-line.done{opacity:.7}
+.task-line .t-check{
+  width:24px;height:24px;border-radius:7px;border:2px solid var(--border);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.15s;
+}
+.task-line .t-check svg{width:14px;height:14px;color:#fff;display:none}
+.task-line.done .t-check{background:var(--success);border-color:var(--success)}
+.task-line.done .t-check svg{display:block}
+.task-line .t-body{flex:1}
+.task-line.done .t-body{text-decoration:line-through}
+
+/* تنبيه */
+.toast{
+  position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--text);color:var(--bg);border-radius:12px;padding:12px 22px;
+  font-weight:700;z-index:400;opacity:0;transition:.3s;display:flex;align-items:center;gap:8px;
+  box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:90vw;
+}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast svg{width:18px;height:18px;color:var(--success);flex-shrink:0}
+
+/* التذييل */
+.site-footer{
+  background:var(--bg2);border-top:1px solid var(--border);padding:34px 0 18px;margin-top:20px;
+}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;margin-bottom:22px}
+.footer-grid h4{margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.footer-grid h4 svg{width:16px;height:16px;color:var(--primary)}
+.footer-grid ul{list-style:none}
+.footer-grid li{padding:3px 0}
+.footer-grid a{color:var(--muted);font-size:.9rem}
+.footer-grid a:hover{color:var(--primary)}
+.footer-bottom{
+  text-align:center;padding-top:16px;border-top:1px solid var(--border);color:var(--muted);font-size:.85rem;
+}
+.alambrator-footer{text-align:center;padding:14px 10px;font-size:12px;color:var(--muted)}
+.alambrator-footer a{
+  color:var(--accent);text-decoration:none;letter-spacing:2px;font-weight:700;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.alambrator-footer svg{width:14px;height:14px}
+
+/* الجوال */
+@media (max-width:900px){
+  .nav-links{
+    display:none;position:absolute;top:60px;inset-inline:0;flex-direction:column;
+    background:var(--bg2);border-bottom:1px solid var(--border);padding:10px;gap:4px;
+    box-shadow:0 10px 20px rgba(0,0,0,.1);
+  }
+  .nav-links.open{display:flex}
+  .burger{display:inline-flex}
+  .match-grid{grid-template-columns:repeat(3,1fr)}
+  .hero{padding:24px 18px}
+  .hero h1{font-size:1.35rem}
+}
+@media (max-width:520px){
+  .match-grid{grid-template-columns:repeat(2,1fr)}
+  .hang-slot{width:32px;height:42px;font-size:1.2rem}
+  .hang-key{width:32px;height:38px;font-size:.9rem}
+}
+</style>
 </head>
 <body>
-    <!-- الترويسة -->
-    <header>
-        <div class="container">
-            <div class="header-content">
-                <div class="logo">English<span>AS</span></div>
-                <div class="mobile-menu">☰</div>
-                <nav>
-                    <ul>
-                        <li><a href="#home">الرئيسية</a></li>
-                        <li><a href="#basics">أساسيات اللغة</a></li>
-                        <li><a href="#common">كلمات شائعة</a></li>
-                        <li><a href="#programmers">لغة المبرمجين</a></li>
-                        <li><a href="#plans">خطط التعلم</a></li>
-                        <li><a href="#quiz">الاختبارات</a></li>
-                    </ul>
-                </nav>
-            </div>
-        </div>
-    </header>
 
-    <!-- قسم البطل -->
-    <section class="hero" id="home">
-        <div class="container">
-            <h1>تعلم الإنجليزية للمبرمجين والهاكرز</h1>
-            <p>موقع متخصص لتعلم اللغة الإنجليزية مع التركيز على المصطلحات التقنية والمفردات المستخدمة في عالم البرمجة والأمن السيبراني</p>
-            <a href="#plans" class="btn">ابدأ رحلتك التعليمية الآن</a>
-        </div>
-    </section>
+<!-- شريط التنقل -->
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="#home" class="brand" data-nav="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      English<b>4Dev</b>
+    </a>
+    <button class="icon-btn burger" id="burger" aria-label="القائمة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>لوحتي</a></li>
+      <li><a href="#lessons" data-nav="lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>الدروس</a></li>
+      <li><a href="#vocab" data-nav="vocab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>المفردات</a></li>
+      <li><a href="#games" data-nav="games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="3"/><path d="M7 12h4M9 10v4"/><circle cx="16.5" cy="11" r="0.6"/><circle cx="18.5" cy="13.5" r="0.6"/></svg>الألعاب</a></li>
+      <li><a href="#phrases" data-nav="phrases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>الجمل</a></li>
+      <li><a href="#plan" data-nav="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg>خطتي</a></li>
+    </ul>
+    <button class="icon-btn" id="themeBtn" aria-label="تبديل المظهر">
+      <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+  </div>
+</nav>
 
-    <!-- خطط التعلم -->
-    <section id="plans">
-        <div class="container">
-            <h2 class="section-title">خطط التعلم المنظمة</h2>
-            <p style="text-align: center; margin-bottom: 2rem;">اختر الخطة المناسبة لك وابدأ رحلتك في تعلم الإنجليزية التقنية</p>
-            
-            <div class="learning-plans">
-                <div class="plan fade-in">
-                    <div class="plan-header">
-                        <h3>الخطة المكثفة (15 يوم)</h3>
-                        <p>لمن يريد تعلم سريع ومركز</p>
-                    </div>
-                    <div class="plan-body">
-                        <div class="plan-price">مجاني</div>
-                        <ul class="plan-features">
-                            <li><i class="fas fa-check"></i> أساسيات اللغة الإنجليزية في 5 أيام</li>
-                            <li><i class="fas fa-check"></i> 200 كلمة تقنية شائعة</li>
-                            <li><i class="fas fa-check"></i> جمل برمجية مستخدمة يومياً</li>
-                            <li><i class="fas fa-check"></i> اختبارين أسبوعيين</li>
-                            <li><i class="fas fa-check"></i> شهادة إتمام</li>
-                        </ul>
-                        <button class="btn btn-secondary" style="width: 100%;" onclick="selectPlan(15)">اختر هذه الخطة</button>
-                    </div>
-                </div>
-                
-                <div class="plan popular fade-in">
-                    <div class="plan-header">
-                        <h3>الخطة الشاملة (30 يوم)</h3>
-                        <p>الأكثر شيوعاً - تعلم متكامل</p>
-                    </div>
-                    <div class="plan-body">
-                        <div class="plan-price">مجاني</div>
-                        <ul class="plan-features">
-                            <li><i class="fas fa-check"></i> كل مزايا الخطة المكثفة</li>
-                            <li><i class="fas fa-check"></i +> 500 كلمة وجملة تقنية</li>
-                            <li><i class="fas fa-check"></i> محادثات برمجية متقدمة</li>
-                            <li><i class="fas fa-check"></i> 4 اختبارات أسبوعية</li>
-                            <li><i class="fas fa-check"></i> تمارين تفاعلية يومية</li>
-                            <li><i class="fas fa-check"></i> نصائح لاستخدام اللغة في العمل</li>
-                            <li><i class="fas fa-check"></i> شهادة معتمدة</li>
-                        </ul>
-                        <button class="btn" style="width: 100%;" onclick="selectPlan(30)">اختر هذه الخطة</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<main class="container">
 
-    <!-- أساسيات اللغة -->
-    <section id="basics">
-        <div class="container">
-            <h2 class="section-title">أساسيات اللغة الإنجليزية</h2>
-            
-            <div class="tabs">
-                <div class="tab active" data-tab="prepositions">حروف الجر</div>
-                <div class="tab" data-tab="sentence-structure">تركيب الجمل</div>
-                <div class="tab" data-tab="tenses">الأزمنة</div>
-                <div class="tab" data-tab="questions">الأسئلة الشائعة</div>
-            </div>
-            
-            <div class="tab-content active" id="prepositions">
-                <div class="cards">
-                    <div class="card">
-                        <div class="card-header">
-                            <h3>حروف الجر الأساسية</h3>
-                        </div>
-                        <div class="card-body">
-                            <table>
-                                <tr>
-                                    <th>حرف الجر</th>
-                                    <th>الاستخدام</th>
-                                    <th>مثال</th>
-                                </tr>
-                                <tr>
-                                    <td>in</td>
-                                    <td>للمكان المغلق والزمان</td>
-                                    <td>I work in an office</td>
-                                </tr>
-                                <tr>
-                                    <td>on</td>
-                                    <td>للسطح والتواريخ</td>
-                                    <td>The file is on the desktop</td>
-                                </tr>
-                                <tr>
-                                    <td>at</td>
-                                    <td>للمواقع الدقيقة والوقت</td>
-                                    <td>Meet me at the server room</td>
-                                </tr>
-                                <tr>
-                                    <td>by</td>
-                                    <td>للعامل والوسيلة</td>
-                                    <td>This code was written by Ahmed</td>
-                                </tr>
-                                <tr>
-                                    <td>with</td>
-                                    <td>للمصاحبة والأدوات</td>
-                                    <td>Fix the bug with this tool</td>
-                                </tr>
-                                <tr>
-                                    <td>for</td>
-                                    <td>للغرض والمدة</td>
-                                    <td>This function is for validation</td>
-                                </tr>
-                                <tr>
-                                    <td>from</td>
-                                    <td>للمصدر والبداية</td>
-                                    <td>I received an email from the client</td>
-                                </tr>
-                                <tr>
-                                    <td>to</td>
-                                    <td>للاتجاه والغاية</td>
-                                    <td>Send the data to the server</td>
-                                </tr>
-                            </table>
-                        </div>
-                    </div>
-                    
-                    <div class="card">
-                        <div class="card-header">
-                            <h3>حروف الجر التقنية</h3>
-                        </div>
-                        <div class="card-body">
-                            <ul>
-                                <li><strong>through</strong> - خلال: The data passes through the firewall</li>
-                                <li><strong>across</strong> - عبر: We deployed the app across multiple servers</li>
-                                <li><strong>between</strong> - بين: The connection between client and server</li>
-                                <li><strong>among</strong> - بين (أكثر من اثنين): Share the file among team members</li>
-                                <li><strong>within</strong> - داخل: Find the error within the codebase</li>
-                                <li><strong>without</strong> - بدون: The app cannot run without dependencies</li>
-                                <li><strong>according to</strong> - وفقاً ل: According to the documentation</li>
-                                <li><strong>due to</strong> - بسبب: The outage was due to a network failure</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="tab-content" id="sentence-structure">
-                <div class="card">
-                    <div class="card-body">
-                        <h3>تركيب الجملة الإنجليزية الأساسية</h3>
-                        <p>الجملة الإنجليزية تتكون عادة من: فاعل + فعل + مفعول (Subject + Verb + Object)</p>
-                        
-                        <h4 style="margin-top: 1.5rem;">أمثلة على الجمل البسيطة:</h4>
-                        <ul>
-                            <li>I write code. - أنا أكتب كود.</li>
-                            <li>She fixes bugs. - هي تصلح الأخطاء.</li>
-                            <li>We learn programming. - نحن نتعلم البرمجة.</li>
-                            <li>The developer created an application. - المطور أنشأ تطبيقاً.</li>
-                        </ul>
-                        
-                        <h4 style="margin-top: 1.5rem;">جمل تقنية:</h4>
-                        <ul>
-                            <li>The algorithm processes the data efficiently. - الخوارزمية تعالج البيانات بكفاءة.</li>
-                            <li>Our team deployed the new feature yesterday. - فريقنا نشر الميزة الجديدة أمس.</li>
-                            <li>The database stores user information securely. - قاعدة البيانات تخزن معلومات المستخدمين بأمان.</li>
-                            <li>This function returns a calculated value. - هذه الدالة ترجع قيمة محسوبة.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="tab-content" id="tenses">
-                <div class="cards">
-                    <div class="card">
-                        <div class="card-header">
-                            <h3>الأزمنة الأساسية</h3>
-                        </div>
-                        <div class="card-body">
-                            <ul>
-                                <li><strong>المضارع البسيط:</strong> I code every day. - أكتب كود كل يوم.</li>
-                                <li><strong>المضارع المستمر:</strong> I am coding now. - أكتب كود الآن.</li>
-                                <li><strong>الماضي البسيط:</strong> I coded yesterday. - كتبت كود أمس.</li>
-                                <li><strong>المستقبل البسيط:</strong> I will code tomorrow. - سأكتب كود غداً.</li>
-                                <li><strong>Present Perfect:</strong> I have coded for 5 years. - أكتب كود منذ 5 سنوات.</li>
-                                <li><strong>Past Continuous:</strong> I was coding when you called. - كنت أكتب كود عندما اتصلت.</li>
-                            </ul>
-                        </div>
-                    </div>
-                    
-                    <div class="card">
-                        <div class="card-header">
-                            <h3>أمثلة تقنية على الأزمنة</h3>
-                        </div>
-                        <div class="card-body">
-                            <ul>
-                                <li><strong>المضارع البسيط:</strong> The server handles requests. - الخادم يتعامل مع الطلبات.</li>
-                                <li><strong>المضارع المستمر:</strong> We are debugging the issue. - نحن نصَحح المشكلة.</li>
-                                <li><strong>الماضي البسيط:</strong> The team released the update last week. - الفريق أصدر التحديث الأسبوع الماضي.</li>
-                                <li><strong>المستقبل البسيط:</strong> We will migrate the database next month. - سننقل قاعدة البيانات الشهر القادم.</li>
-                                <li><strong>Present Perfect:</strong> I have worked on three projects this year. - عملت على ثلاثة مشاريع هذا العام.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="tab-content" id="questions">
-                <div class="card">
-                    <div class="card-body">
-                        <h3>الأسئلة الشائعة في بيئة العمل</h3>
-                        
-                        <h4 style="margin-top: 1.5rem;">أسئلة تقنية:</h4>
-                        <ul>
-                            <li>How does this algorithm work? - كيف تعمل هذه الخوارزمية؟</li>
-                            <li>What is the purpose of this function? - ما هو الغرض من هذه الدالة؟</li>
-                            <li>When will the deployment be completed? - متى سيكتمل النشر؟</li>
-                            <li>Why is the application crashing? - لماذا يتعطل التطبيق؟</li>
-                            <li>Where are the log files stored? - أين يتم تخزين ملفات السجلات؟</li>
-                            <li>Who is responsible for the backend? - من المسؤول عن الواجهة الخلفية؟</li>
-                            <li>Which programming language should we use? - أي لغة برمجة يجب أن نستخدم؟</li>
-                            <li>How many users can the system handle? - كم عدد المستخدمين الذين يمكن للنظام التعامل معهم؟</li>
-                        </ul>
-                        
-                        <h4 style="margin-top: 1.5rem;">أسئلة اجتماعية في العمل:</h4>
-                        <ul>
-                            <li>Could you help me with this code review? - هل يمكنك مساعدتي في مراجعة هذا الكود؟</li>
-                            <li>Would you like to pair program on this feature? - هل تريد البرمجة الزوجية على هذه الميزة؟</li>
-                            <li>What do you think about this approach? - ما رأيك في هذا النهج؟</li>
-                            <li>Can we schedule a meeting to discuss this? - هل يمكننا جدولة اجتماع لمناقشة هذا؟</li>
-                            <li>Have you tested the latest build? - هل جربت البنية الأخيرة؟</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+  <!-- لوحتي -->
+  <section class="view" id="view-home">
+    <div class="hero">
+      <div class="hero-text">
+        <h1 id="heroGreeting">أهلاً بك في English4Dev</h1>
+        <p>تعلم الإنجليزية التقنية خطوة بخطوة: دروس قصيرة، مفردات مصنفة، ألعاب تفاعلية، وخطة يومية تتابع تقدمك. كل شيء يعمل على جهازك.</p>
+        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" data-goto="lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>ابدأ التعلم</button>
+          <button class="btn ghost" style="background:rgba(255,255,255,.18);color:#fff" data-goto="games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="3"/><path d="M7 12h4M9 10v4"/></svg>العب وتعلم</button>
         </div>
-    </section>
+      </div>
+      <div class="hero-stats" id="heroStats"></div>
+    </div>
 
-    <!-- الكلمات الشائعة -->
-    <section id="common" class="programmer-section">
-        <div class="container">
-            <h2 class="section-title">الكلمات والجمل الشائعة</h2>
-            
-            <div class="tabs">
-                <div class="tab active" data-tab="common-words">كلمات شائعة</div>
-                <div class="tab" data-tab="common-phrases">جمل شائعة</div>
-                <div class="tab" data-tab="debugging">جمل تصحيح الأخطاء</div>
-            </div>
-            
-            <div class="tab-content active" id="common-words">
-                <div class="cards">
-                    <div class="card">
-                        <div class="card-header">
-                            <h3>كلمات أساسية في البرمجة</h3>
-                        </div>
-                        <div class="card-body">
-                            <table>
-                                <tr>
-                                    <th>الكلمة</th>
-                                    <th>المعنى</th>
-                                </tr>
-                                <tr>
-                                    <td>Algorithm</td>
-                                    <td>خوارزمية</td>
-                                </tr>
-                                <tr>
-                                    <td>Variable</td>
-                                    <td>متغير</td>
-                                </tr>
-                                <tr>
-                                    <td>Function</td>
-                                    <td>دالة</td>
-                                </tr>
-                                <tr>
-                                    <td>Loop</td>
-                                    <td>حلقة</td>
-                                </tr>
-                                <tr>
-                                    <td>Condition</td>
-                                    <td>شرط</td>
-                                </tr>
-                                <tr>
-                                    <td>Debug</td>
-                                    <td>تصحيح الأخطاء</td>
-                                </tr>
-                                <tr>
-                                    <td>Compile</td>
-                                    <td>ترجمة الكود</td>
-                                </tr>
-                                <tr>
-                                    <td>Execute</td>
-                                    <td>تنفيذ</td>
-                                </tr>
-                                <tr>
-                                    <td>Repository</td>
-                                    <td>مستودع</td>
-                                </tr>
-                                <tr>
-                                    <td>Branch</td>
-                                    <td>فرع</td>
-                                </tr>
-                                <tr>
-                                    <td>Commit</td>
-                                    <td>إيداع</td>
-                                </tr>
-                                <tr>
-                                    <td>Merge</td>
-                                    <td>دمج</td>
-                                </tr>
-                            </table>
-                        </div>
-                    </div>
-                    
-                    <div class="card">
-                        <div class="card-header">
-                            <h3>كلمات تقنية متقدمة</h3>
-                        </div>
-                        <div class="card-body">
-                            <table>
-                                <tr>
-                                    <th>الكلمة</th>
-                                    <th>المعنى</th>
-                                </tr>
-                                <tr>
-                                    <td>Framework</td>
-                                    <td>إطار عمل</td>
-                                </tr>
-                                <tr>
-                                    <td>Library</td>
-                                    <td>مكتبة</td>
-                                </tr>
-                                <tr>
-                                    <td>API</td>
-                                    <td>واجهة برمجة التطبيقات</td>
-                                </tr>
-                                <tr>
-                                    <td>Endpoint</td>
-                                    <td>نقطة نهاية</td>
-                                </tr>
-                                <tr>
-                                    <td>Middleware</td>
-                                    <td>برمجية وسيطة</td>
-                                </tr>
-                                <tr>
-                                    <td>Containerization</td>
-                                    <td>الحاوية</td>
-                                </tr>
-                                <tr>
-                                    <td>Microservices</td>
-                                    <td>الخدمات المصغرة</td>
-                                </tr>
-                                <tr>
-                                    <td>DevOps</td>
-                                    <td>مطورو العمليات</td>
-                                </tr>
-                                <tr>
-                                    <td>Agile</td>
-                                    <td>طريقة تطوير مرنة</td>
-                                </tr>
-                                <tr>
-                                    <td>Scalability</td>
-                                    <td>قابلية التوسع</td>
-                                </tr>
-                                <tr>
-                                    <td>Maintainability</td>
-                                    <td>قابلية الصيانة</td>
-                                </tr>
-                                <tr>
-                                    <td>Refactoring</td>
-                                    <td>إعادة الهيكلة</td>
-                                </tr>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="tab-content" id="common-phrases">
-                <div class="card">
-                    <div class="card-body">
-                        <h3>جمل شائعة في بيئة العمل</h3>
-                        
-                        <h4 style="margin-top: 1.5rem;">جمل تقنية:</h4>
-                        <ul>
-                            <li>I need to refactor this code. - أحتاج إعادة هيكلة هذا الكود.</li>
-                            <li>Let me debug this issue. - دعني أصحح هذه المشكلة.</li>
-                            <li>This function returns a value. - هذه الدالة ترجع قيمة.</li>
-                            <li>We should optimize the algorithm. - يجب أن نُحسّن الخوارزمية.</li>
-                            <li>The server is down. - الخادم معطل.</li>
-                            <li>I'll push the code to the repository. - سأرفع الكود إلى المستودع.</li>
-                            <li>We need to handle the exception. - نحتاج معالجة الاستثناء.</li>
-                            <li>Let's create a new branch for this feature. - لننشئ فرعاً جديداً لهذه الميزة.</li>
-                            <li>The build failed due to compilation errors. - فشلت البنية بسبب أخطاء الترجمة.</li>
-                            <li>We should write unit tests for this module. - يجب أن نكتب اختبارات وحدة لهذه الوحدة.</li>
-                        </ul>
-                        
-                        <h4 style="margin-top: 1.5rem;">جمل اجتماعية في العمل:</h4>
-                        <ul>
-                            <li>Could you review my pull request? - هل يمكنك مراجعة طلب السحب الخاص بي؟</li>
-                            <li>I'll be available for a call in 10 minutes. - سأكون متاحاً لمكالمة خلال 10 دقائق.</li>
-                            <li>Let's sync up on the project status. - دعنا نتزامن حول حالة المشروع.</li>
-                            <li>I'm blocked on this task. - أنا عالق في هذه المهمة.</li>
-                            <li>What's the ETA for this feature? - ما هو الوقت المتوقع لانتهاء هذه الميزة؟</li>
-                            <li>Can you walk me through the codebase? - هل يمكنك أن ترشدني خلال قاعدة الكود؟</li>
-                            <li>I'll follow up with an email. - سأتابع برسالة بريد إلكتروني.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="tab-content" id="debugging">
-                <div class="card">
-                    <div class="card-body">
-                        <h3>جمل تصحيح الأخطاء والاستكشاف</h3>
-                        
-                        <h4 style="margin-top: 1.5rem;">جمل لوصف المشاكل:</h4>
-                        <ul>
-                            <li>The application is throwing a null pointer exception. - التطبيق يرمي استثناء مؤشر فارغ.</li>
-                            <li>There's a memory leak in the service. - هناك تسرب ذاكرة في الخدمة.</li>
-                            <li>The database connection is timing out. - اتصال قاعدة البيانات ينتهي وقته.</li>
-                            <li>The API is returning a 500 internal server error. - واجهة برمجة التطبيقات ترجع خطأ خادم داخلي 500.</li>
-                            <li>The UI is not rendering correctly on mobile devices. - واجهة المستخدم لا تعرض بشكل صحيح على الأجهزة المحمولة.</li>
-                            <li>The function is not handling edge cases properly. - الدالة لا تتعامل مع الحالات الطرفية بشكل صحيح.</li>
-                            <li>We're experiencing performance degradation under load. - نواجه تدهوراً في الأداء تحت الحمل.</li>
-                        </ul>
-                        
-                        <h4 style="margin-top: 1.5rem;">جمل لحل المشاكل:</h4>
-                        <ul>
-                            <li>Let me add some logging to debug this issue. - دعني أضيف بعض التسجيل لتصحيح هذه المشكلة.</li>
-                            <li>I'll run the profiler to identify the bottleneck. - سأشغل المُحلّل لتحديد نقطة الاختناق.</li>
-                            <li>We need to add input validation to prevent this error. - نحتاج إضافة التحقق من المدخلات لمنع هذا الخطأ.</li>
-                            <li>I'll roll back to the previous stable version. - سأرجع إلى النسخة المستقرة السابقة.</li>
-                            <li>Let's check the server logs for more details. - دعنا نتحقق من سجلات الخادم لمزيد من التفاصيل.</li>
-                            <li>I'll create a hotfix for this critical bug. - سأنشئ إصلاحاً عاجلاً لهذا الخطأ الحرج.</li>
-                            <li>We should add more test cases to cover this scenario. - يجب أن نضيف المزيد من حالات الاختبار لتغطية هذا السيناريو.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <div class="grid cols-2">
+      <div class="card">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>كلمة اليوم</h3>
+        <div id="dailyWord"></div>
+      </div>
+      <div class="card">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>تقدمك هذا الأسبوع</h3>
+        <div id="weeklyProgress"></div>
+      </div>
+    </div>
 
-    <!-- لغة المبرمجين والهاكرز -->
-    <section id="programmers">
-        <div class="container">
-            <h2 class="section-title">لغة المبرمجين والهاكرز</h2>
-            
-            <div class="tabs">
-                <div class="tab active" data-tab="cybersecurity">مصطلحات الأمن السيبراني</div>
-                <div class="tab" data-tab="advanced-phrases">جمل متقدمة</div>
-                <div class="tab" data-tab="code-examples">أمثلة برمجية</div>
-            </div>
-            
-            <div class="tab-content active" id="cybersecurity">
-                <div class="cards">
-                    <div class="card">
-                        <div class="card-header">
-                            <h3>مصطلحات الأمن السيبراني</h3>
-                        </div>
-                        <div class="card-body">
-                            <table>
-                                <tr>
-                                    <th>المصطلح</th>
-                                    <th>المعنى</th>
-                                </tr>
-                                <tr>
-                                    <td>Vulnerability</td>
-                                    <td>ثغرة أمنية</td>
-                                </tr>
-                                <tr>
-                                    <td>Exploit</td>
-                                    <td>استغلال الثغرة</td>
-                                </tr>
-                                <tr>
-                                    <td>Penetration Testing</td>
-                                    <td>اختبار الاختراق</td>
-                                </tr>
-                                <tr>
-                                    <td>Firewall</td>
-                                    <td>جدار ناري</td>
-                                </tr>
-                                <tr>
-                                    <td>Encryption</td>
-                                    <td>تشفير</td>
-                                </tr>
-                                <tr>
-                                    <td>Malware</td>
-                                    <td>برمجية خبيثة</td>
-                                </tr>
-                                <tr>
-                                    <td>Phishing</td>
-                                    <td>التصيد الاحتيالي</td>
-                                </tr>
-                                <tr>
-                                    <td>Zero-day</td>
-                                    <td>ثغرة يوم الصفر</td>
-                                </tr>
-                                <tr>
-                                    <td>Ransomware</td>
-                                    <td>برنامج الفدية</td>
-                                </tr>
-                                <tr>
-                                    <td>DDoS Attack</td>
-                                    <td>هجوم الحرمان من الخدمة</td>
-                                </tr>
-                                <tr>
-                                    <td>SQL Injection</td>
-                                    <td>حقن SQL</td>
-                                </tr>
-                                <tr>
-                                    <td>Two-Factor Authentication</td>
-                                    <td>المصادقة الثنائية</td>
-                                </tr>
-                            </table>
-                        </div>
-                    </div>
-                    
-                    <div class="card">
-                        <div class="card-header">
-                            <h3>مصطلحات الهاكرز الأخلاقيين</h3>
-                        </div>
-                        <div class="card-body">
-                            <table>
-                                <tr>
-                                    <th>المصطلح</th>
-                                    <th>المعنى</th>
-                                </tr>
-                                <tr>
-                                    <td>White Hat Hacker</td>
-                                    <td>هاكر أخلاقي</td>
-                                </tr>
-                                <tr>
-                                    <td>Black Hat Hacker</td>
-                                    <td>هاكر غير أخلاقي</td>
-                                </tr>
-                                <tr>
-                                    <td>Grey Hat Hacker</td>
-                                    <td>هاكر رمادي</td>
-                                </tr>
-                                <tr>
-                                    <td>Social Engineering</td>
-                                    <td>الهندسة الاجتماعية</td>
-                                </tr>
-                                <tr>
-                                    <td>Payload</td>
-                                    <td>الحمولة</td>
-                                </tr>
-                                <tr>
-                                    <td>Backdoor</td>
-                                    <td>الباب الخلفي</td>
-                                </tr>
-                                <tr>
-                                    <td>Rootkit</td>
-                                    <td>أدوات الجذر</td>
-                                </tr>
-                                <tr>
-                                    <td>Botnet</td>
-                                    <td>شبكة الروبوتات</td>
-                                </tr>
-                                <tr>
-                                    <td>Keylogger</td>
-                                    <td>مسجل لوحة المفاتيح</td>
-                                </tr>
-                                <tr>
-                                    <td>Pen Test</td>
-                                    <td>اختبار الاختراق</td>
-                                </tr>
-                                <tr>
-                                    <td>Red Team</td>
-                                    <td>الفريق الأحمر</td>
-                                </tr>
-                                <tr>
-                                    <td>Blue Team</td>
-                                    <td>الفريق الأزرق</td>
-                                </tr>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="tab-content" id="advanced-phrases">
-                <div class="card">
-                    <div class="card-body">
-                        <h3>جمل تقنية متقدمة</h3>
-                        
-                        <h4 style="margin-top: 1.5rem;">جمل أمنية:</h4>
-                        <ul>
-                            <li>The API endpoint is returning a 404 error. - نقطة نهاية API ترجع خطأ 404.</li>
-                            <li>We need to sanitize the user input. - نحتاج تطهير مدخلات المستخدم.</li>
-                            <li>The database query is taking too long. - استعلام قاعدة البيانات يستغرق وقتاً طويلاً.</li>
-                            <li>Let's implement two-factor authentication. - دعنا ننفذ المصادقة الثنائية.</li>
-                            <li>The buffer overflow vulnerability needs to be patched. - يجب تصحيح ثغرة تجاوز سعة المخزن المؤقت.</li>
-                            <li>We should encrypt sensitive data at rest and in transit. - يجب أن نشفر البيانات الحساسة في حالة السكون وأثناء النقل.</li>
-                            <li>The penetration test revealed several critical vulnerabilities. - اختبار الاختراق كشف عدة ثغرات حرجة.</li>
-                            <li>We need to update the SSL certificates before they expire. - نحتاج تحديث شهادات SSL قبل انتهاء صلاحيتها.</li>
-                        </ul>
-                        
-                        <h4 style="margin-top: 1.5rem;">جمل تقنية متقدمة:</h4>
-                        <ul>
-                            <li>The microservices architecture improved our scalability. - بنية الخدمات المصغرة حسنت قابلية التوسع لدينا.</li>
-                            <li>We're using containerization to streamline our deployment process. - نستخدم الحاويات لتبسيط عملية النشر لدينا.</li>
-                            <li>The continuous integration pipeline automatically runs tests on each commit. - خط أنابيب التكامل المستمر يشغل الاختبارات تلقائياً مع كل إيداع.</li>
-                            <li>We need to refactor the monolith into smaller services. - نحتاج إعادة هيكلة التطبيق الكبير إلى خدمات أصغر.</li>
-                            <li>The algorithm's time complexity is O(n log n). - التعقيد الزمني للخوارزمية هو O(n log n).</li>
-                            <li>We should implement caching to reduce database load. - يجب أن ننفذ التخزين المؤقت لتقليل حمل قاعدة البيانات.</li>
-                            <li>The load balancer distributes traffic across multiple servers. - موزع الحمل يوزع الحركة عبر خوادم متعددة.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="tab-content" id="code-examples">
-                <div class="card">
-                    <div class="card-body">
-                        <h3>أمثلة برمجية مع شرح بالإنجليزية</h3>
-                        
-                        <div class="code-block">
-                            <span class="code-comment">// Function to check if a number is prime</span><br>
-                            <span class="code-keyword">function</span> isPrime(n) {<br>
-                            &nbsp;&nbsp;<span class="code-keyword">if</span> (n <= 1) <span class="code-keyword">return</span> <span class="code-keyword">false</span>;<br>
-                            &nbsp;&nbsp;<span class="code-keyword">for</span> (<span class="code-keyword">let</span> i = 2; i < n; i++) {<br>
-                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> (n % i === 0) <span class="code-keyword">return</span> <span class="code-keyword">false</span>;<br>
-                            &nbsp;&nbsp;}<br>
-                            &nbsp;&nbsp;<span class="code-keyword">return</span> <span class="code-keyword">true</span>;<br>
-                            }<br><br>
-                            <span class="code-comment">// Call the function and log the result</span><br>
-                            console.log(isPrime(17)); <span class="code-comment">// Output: true</span>
-                        </div>
-                        
-                        <div class="code-block" style="margin-top: 2rem;">
-                            <span class="code-comment">// Example of API endpoint with error handling</span><br>
-                            <span class="code-keyword">app</span>.<span class="code-keyword">get</span>('/api/users/:id', <span class="code-keyword">async</span> (req, res) => {<br>
-                            &nbsp;&nbsp;<span class="code-keyword">try</span> {<br>
-                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">const</span> userId = req.params.id;<br>
-                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> (!isValidId(userId)) {<br>
-                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> res.status(400).json({ error: <span class="code-string">'Invalid user ID'</span> });<br>
-                            &nbsp;&nbsp;&nbsp;&nbsp;}<br>
-                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">const</span> user = <span class="code-keyword">await</span> User.findById(userId);<br>
-                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> (!user) {<br>
-                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> res.status(404).json({ error: <span class="code-string">'User not found'</span> });<br>
-                            &nbsp;&nbsp;&nbsp;&nbsp;}<br>
-                            &nbsp;&nbsp;&nbsp;&nbsp;res.json(user);<br>
-                            &nbsp;&nbsp;} <span class="code-keyword">catch</span> (error) {<br>
-                            &nbsp;&nbsp;&nbsp;&nbsp;console.error(<span class="code-string">'Error fetching user:'</span>, error);<br>
-                            &nbsp;&nbsp;&nbsp;&nbsp;res.status(500).json({ error: <span class="code-string">'Internal server error'</span> });<br>
-                            &nbsp;&nbsp;}<br>
-                            });
-                        </div>
-                        
-                        <div class="code-block" style="margin-top: 2rem;">
-                            <span class="code-comment">// Example of SQL injection vulnerable code</span><br>
-                            <span class="code-comment">// UNSAFE: Concatenating user input directly into query</span><br>
-                            <span class="code-keyword">const</span> query = <span class="code-string">"SELECT * FROM users WHERE username = '"</span> + username + <span class="code-string">"'"</span>;<br><br>
-                            <span class="code-comment">// SAFE: Using parameterized queries</span><br>
-                            <span class="code-keyword">const</span> query = <span class="code-string">"SELECT * FROM users WHERE username = ?"</span>;<br>
-                            <span class="code-keyword">const</span> result = <span class="code-keyword">await</span> db.execute(query, [username]);
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <div class="section-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><h2>تابع من حيث توقفت</h2></div>
+    <div id="continueRow"></div>
 
-    <!-- الاختبارات -->
-    <section id="quiz" class="programmer-section">
-        <div class="container">
-            <h2 class="section-title">الاختبارات الأسبوعية</h2>
-            <p style="text-align: center; margin-bottom: 2rem;">اختبر معرفتك باللغة الإنجليزية التقنية من خلال هذه الاختبارات التفاعلية</p>
-            
-            <div class="quiz-container fade-in">
-                <h3>الاختبار الأسبوعي - المستوى الأساسي</h3>
-                <p>اختر الإجابة الصحيحة لكل سؤال:</p>
-                
-                <div class="progress-bar">
-                    <div class="progress" id="quiz-progress" style="width: 0%"></div>
-                </div>
-                
-                <div class="question" id="question-1">
-                    <h4>سؤال 1: ما معنى كلمة "Algorithm"؟</h4>
-                    <div class="options">
-                        <div class="option" data-correct="true">خوارزمية</div>
-                        <div class="option">متغير</div>
-                        <div class="option">دالة</div>
-                        <div class="option">شرط</div>
-                    </div>
-                </div>
-                
-                <div class="question" id="question-2">
-                    <h4>سؤال 2: ما الترجمة الصحيحة للجملة "I need to debug this issue"؟</h4>
-                    <div class="options">
-                        <div class="option">أحتاج إلى ترجمة هذه المشكلة</div>
-                        <div class="option" data-correct="true">أحتاج إلى تصحيح هذه المشكلة</div>
-                        <div class="option">أحتاج إلى تحميل هذه المشكلة</div>
-                        <div class="option">أحتاج إلى تحسين هذه المشكلة</div>
-                    </div>
-                </div>
-                
-                <div class="question" id="question-3">
-                    <h4>سؤال 3: ما حرف الجر المناسب في الجملة "Send the data ______ the server"؟</h4>
-                    <div class="options">
-                        <div class="option">in</div>
-                        <div class="option">on</div>
-                        <div class="option" data-correct="true">to</div>
-                        <div class="option">by</div>
-                    </div>
-                </div>
-                
-                <div class="question" id="question-4">
-                    <h4>سؤال 4: ما معنى مصطلح "Vulnerability" في مجال الأمن السيبراني؟</h4>
-                    <div class="options">
-                        <div class="option">هجوم</div>
-                        <div class="option">تشفير</div>
-                        <div class="option" data-correct="true">ثغرة أمنية</div>
-                        <div class="option">جدار ناري</div>
-                    </div>
-                </div>
-                
-                <div class="question" id="question-5">
-                    <h4>سؤال 5: ما الترجمة الصحيحة للجملة "The API endpoint is returning a 404 error"؟</h4>
-                    <div class="options">
-                        <div class="option">نقطة نهاية API ترجع خطأ 500</div>
-                        <div class="option">نقطة نهاية API ترجع خطأ 200</div>
-                        <div class="option" data-correct="true">نقطة نهاية API ترجع خطأ 404</div>
-                        <div class="option">نقطة نهاية API ترجع خطأ 302</div>
-                    </div>
-                </div>
-                
-                <button class="btn" id="submit-quiz" style="width: 100%; margin-top: 1.5rem;">تقديم الإجابات</button>
-                
-                <div id="quiz-result" style="display: none; margin-top: 1.5rem; padding: 1rem; background: var(--light); border-radius: 5px; text-align: center;">
-                    <h3>نتيجة الاختبار</h3>
-                    <p id="score-message"></p>
-                    <button class="btn btn-secondary" id="retry-quiz" style="margin-top: 1rem;">إعادة الاختبار</button>
-                </div>
-            </div>
-        </div>
-    </section>
+    <div class="section-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><h2>لماذا الإنجليزية للمبرمج؟</h2></div>
+    <div class="grid cols-3" id="whyCards"></div>
+  </section>
 
-    <!-- التذييل -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>عن الموقع</h3>
-                    <p>English AS هو موقع متخصص لتعلم اللغة الإنجليزية للمبرمجين والمهتمين بمجال الأمن السيبراني، مع التركيز على المصطلحات التقنية والمفردات المستخدمة في هذا المجال.</p>
-                </div>
-                
-                <div class="footer-section">
-                    <h3>روابط سريعة</h3>
-                    <ul style="list-style: none;">
-                        <li><a href="#home" style="color: #ccc; text-decoration: none;">الرئيسية</a></li>
-                        <li><a href="#basics" style="color: #ccc; text-decoration: none;">أساسيات اللغة</a></li>
-                        <li><a href="#common" style="color: #ccc; text-decoration: none;">كلمات شائعة</a></li>
-                        <li><a href="#programmers" style="color: #ccc; text-decoration: none;">لغة المبرمجين</a></li>
-                        <li><a href="#plans" style="color: #ccc; text-decoration: none;">خطط التعلم</a></li>
-                        <li><a href="#quiz" style="color: #ccc; text-decoration: none;">الاختبارات</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer-section">
-                    <h3>اتصل بنا</h3>
-                    <p>للاستفسارات أو المقترحات، يمكنك التواصل معنا عبر الموقع الشخصي:</p>
-                    <p>https://alambrator100k.github.io/as/</p>
-                </div>
-            </div>
-            
-            <div class="footer-bottom">
-                <p>© 2025 English AS. جميع الحقوق محفوظة.</p>
-            </div>
-        </div>
-    </footer>
+  <!-- الدروس -->
+  <section class="view" id="view-lessons">
+    <div class="section-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><h2>المنهج الدراسي</h2><span class="spacer"></span><span class="muted" id="lessonsProgressText"></span></div>
+    <div class="pbar" style="margin-bottom:22px"><div id="lessonsProgressBar" style="width:0%"></div></div>
+    <div id="unitsList"></div>
+  </section>
 
-    <script>
-        // القائمة المتنقلة
-        document.querySelector('.mobile-menu').addEventListener('click', function() {
-            document.querySelector('nav ul').classList.toggle('show');
-        });
-        
-        // تأثيرات التمرير
-        const fadeElements = document.querySelectorAll('.fade-in');
-        
-        const fadeInOnScroll = function() {
-            fadeElements.forEach(element => {
-                const elementTop = element.getBoundingClientRect().top;
-                const elementVisible = 150;
-                
-                if (elementTop < window.innerHeight - elementVisible) {
-                    element.classList.add('visible');
-                }
-            });
-        };
-        
-        window.addEventListener('scroll', fadeInOnScroll);
-        window.addEventListener('load', fadeInOnScroll);
-        
-        // إغلاق القائمة عند النقر على رابط
-        document.querySelectorAll('nav a').forEach(link => {
-            link.addEventListener('click', () => {
-                document.querySelector('nav ul').classList.remove('show');
-            });
-        });
-        
-        // علامات التبويب
-        document.querySelectorAll('.tab').forEach(tab => {
-            tab.addEventListener('click', () => {
-                // إزالة النشاط من جميع العلامات والمحتويات
-                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-                
-                // إضافة النشاط للعلامة والمحتوى المحدد
-                tab.classList.add('active');
-                const tabId = tab.getAttribute('data-tab');
-                document.getElementById(tabId).classList.add('active');
-            });
-        });
-        
-        // اختيار خطة التعلم
-        function selectPlan(days) {
-            alert(`تهانينا! لقد اخترت خطة التعلم ${days} يوم. سيتم توجيهك إلى لوحة التعلم الآن.`);
-            // في التطبيق الحقيقي، هنا سيتم توجيه المستخدم إلى صفحة التعلم
-        }
-        
-        // الاختبار التفاعلي
-        document.querySelectorAll('.option').forEach(option => {
-            option.addEventListener('click', function() {
-                // إزالة التحديد من جميع الخيارات في نفس السؤال
-                const question = this.closest('.question');
-                question.querySelectorAll('.option').forEach(opt => {
-                    opt.classList.remove('selected');
-                });
-                
-                // تحديد الخيار الحالي
-                this.classList.add('selected');
-                
-                // تحديث شريط التقدم
-                updateProgressBar();
-            });
-        });
-        
-        function updateProgressBar() {
-            const totalQuestions = document.querySelectorAll('.question').length;
-            let answeredQuestions = 0;
-            
-            document.querySelectorAll('.question').forEach(question => {
-                const selectedOption = question.querySelector('.option.selected');
-                if (selectedOption) {
-                    answeredQuestions++;
-                }
-            });
-            
-            const progress = (answeredQuestions / totalQuestions) * 100;
-            document.getElementById('quiz-progress').style.width = `${progress}%`;
-        }
-        
-        // تقديم الاختبار
-        document.getElementById('submit-quiz').addEventListener('click', function() {
-            let score = 0;
-            const totalQuestions = document.querySelectorAll('.question').length;
-            
-            document.querySelectorAll('.question').forEach(question => {
-                const selectedOption = question.querySelector('.option.selected');
-                if (selectedOption && selectedOption.hasAttribute('data-correct')) {
-                    score++;
-                    selectedOption.style.backgroundColor = 'var(--success)';
-                } else if (selectedOption) {
-                    selectedOption.style.backgroundColor = 'var(--accent)';
-                }
-                
-                // إظهار الإجابة الصحيحة
-                const correctOption = question.querySelector('.option[data-correct="true"]');
-                correctOption.style.backgroundColor = 'var(--success)';
-                correctOption.style.border = '2px solid var(--success)';
-            });
-            
-            // إظهار النتيجة
-            const resultDiv = document.getElementById('quiz-result');
-            const scoreMessage = document.getElementById('score-message');
-            
-            let message = '';
-            if (score === totalQuestions) {
-                message = `ممتاز! لقد حصلت على ${score} من ${totalQuestions}. إتقان رائع للغة الإنجليزية التقنية!`;
-            } else if (score >= totalQuestions * 0.7) {
-                message = `جيد جداً! لقد حصلت على ${score} من ${totalQuestions}. مستواك جيد في اللغة الإنجليزية التقنية.`;
-            } else if (score >= totalQuestions * 0.5) {
-                message = `ليس سيئاً! لقد حصلت على ${score} من ${totalQuestions}. تحتاج إلى مزيد من الممارسة.`;
-            } else {
-                message = `لقد حصلت على ${score} من ${totalQuestions}. ننصحك بمراجعة الدروس قبل إعادة الاختبار.`;
-            }
-            
-            scoreMessage.textContent = message;
-            resultDiv.style.display = 'block';
-            
-            // تعطيل زر التقديم
-            this.disabled = true;
-        });
-        
-        // إعادة الاختبار
-        document.getElementById('retry-quiz').addEventListener('click', function() {
-            // إعادة تعيين الاختبار
-            document.querySelectorAll('.option').forEach(option => {
-                option.classList.remove('selected');
-                option.style.backgroundColor = '';
-                option.style.border = '';
-            });
-            
-            document.getElementById('quiz-progress').style.width = '0%';
-            document.getElementById('quiz-result').style.display = 'none';
-            document.getElementById('submit-quiz').disabled = false;
-        });
-    </script>
-<!-- alambrator-footer --><div style="text-align:center;padding:14px 10px;margin:0;font:12px/1.4 system-ui,Segoe UI,Arial,sans-serif;color:#9ca3af;background:transparent;clear:both"><a href="https://alambrator100k.github.io/" style="color:#ef4444;text-decoration:none;letter-spacing:2px;font-weight:700" target="_self" rel="noopener">&#128081; ALAMBRATOR</a></div>
+  <!-- المفردات -->
+  <section class="view" id="view-vocab">
+    <div class="section-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><h2>بنك المفردات</h2><span class="spacer"></span><span class="tag" id="vocabCount"></span></div>
+    <div class="vocab-toolbar">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="vocabSearch" placeholder="ابحث بالإنجليزية أو العربية...">
+      </div>
+      <div id="vocabChips"></div>
+    </div>
+    <div class="grid cols-3" id="vocabGrid"></div>
+  </section>
+
+  <!-- الألعاب -->
+  <section class="view" id="view-games">
+    <div id="gamesMenu">
+      <div class="section-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="3"/><path d="M7 12h4M9 10v4"/><circle cx="16.5" cy="11" r="0.6"/><circle cx="18.5" cy="13.5" r="0.6"/></svg><h2>الألعاب التعليمية</h2></div>
+      <p class="muted" style="margin-bottom:16px">كل لعبة تكسبك نقاط خبرة وتحفظ أفضل نتيجة لك على جهازك.</p>
+      <div class="grid cols-3" id="gamesGrid"></div>
+    </div>
+    <div id="gameStage" class="game-stage" style="display:none"></div>
+  </section>
+
+  <!-- الجمل -->
+  <section class="view" id="view-phrases">
+    <div class="section-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><h2>جمل بيئة العمل</h2></div>
+    <div class="vocab-toolbar"><div id="phraseChips"></div></div>
+    <div class="card" id="phrasesList"></div>
+  </section>
+
+  <!-- خطتي -->
+  <section class="view" id="view-plan">
+    <div id="planPicker">
+      <div class="section-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg><h2>اختر خطة تعلمك</h2></div>
+      <p class="muted" style="margin-bottom:16px">خطة يومية حقيقية: مهام قصيرة كل يوم من الدروس والألعاب، وتقدمك يحفظ على جهازك.</p>
+      <div class="plan-hero" id="planCards"></div>
+    </div>
+    <div id="planDashboard" style="display:none">
+      <div class="section-head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg>
+        <h2 id="planTitle"></h2><span class="spacer"></span>
+        <button class="btn ghost small" id="planResetBtn">إنهاء الخطة</button>
+      </div>
+      <div class="grid cols-2" style="margin-bottom:6px">
+        <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>مهام اليوم</h3><div id="todayTasks"></div></div>
+        <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>خريطة الأيام</h3><div class="day-grid" id="dayGrid"></div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- نافذة الدرس -->
+<div class="modal-back" id="lessonModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="lessonModalTitle"></h3>
+      <button class="icon-btn" id="lessonModalClose" aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div id="lessonModalBody"></div>
+    <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">
+      <button class="btn success" id="lessonCompleteBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>أنهيت هذا الدرس</button>
+      <button class="btn ghost" id="lessonQuizBtn"></button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- التذييل -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>عن English4Dev</h4>
+        <p class="muted">منصة عربية مجانية لتعلم الإنجليزية التقنية للمبرمجين والمهتمين بالأمن السيبراني. دروس منظمة، بنك مفردات، ألعاب تفاعلية، وخطط يومية. كل شيء يعمل في متصفحك دون خوادم.</p>
+      </div>
+      <div>
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>أقسام الموقع</h4>
+        <ul>
+          <li><a href="#home" data-nav="home">لوحتي</a></li>
+          <li><a href="#lessons" data-nav="lessons">الدروس</a></li>
+          <li><a href="#vocab" data-nav="vocab">المفردات</a></li>
+          <li><a href="#games" data-nav="games">الألعاب</a></li>
+          <li><a href="#phrases" data-nav="phrases">الجمل</a></li>
+          <li><a href="#plan" data-nav="plan">خطتي</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>كيف تتعلم هنا؟</h4>
+        <ul class="muted" style="font-size:.9rem;list-style:none">
+          <li>ادرس الدروس بالترتيب من المنهج</li>
+          <li>راجع المفردات واستمع لنطقها</li>
+          <li>العب يومياً لتثبيت ما تعلمته</li>
+          <li>التزم بخطتك وحافظ على سلسلتك</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">English4Dev - تعلم الإنجليزية للمبرمجين. يعمل بالكامل على جهازك.</div>
+  </div>
+  <div class="alambrator-footer"><a href="https://alambrator100k.github.io/" target="_self" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 8l4 4 5-6 5 6 4-4v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8z"/><path d="M4 20h16v1.5H4z"/></svg>ALAMBRATOR</a></div>
+</footer>
+<script>
+/* ================== البيانات ================== */
+const CATS = {
+  basics:{name:'أساسيات', icon:'book'},
+  prog:{name:'برمجة', icon:'code'},
+  web:{name:'ويب وخوادم', icon:'globe'},
+  sec:{name:'أمن سيبراني', icon:'shield'},
+  work:{name:'بيئة العمل', icon:'briefcase'}
+};
+/* w: [english, arabic, category, example-en, example-ar] */
+const WORDS = [
+['Algorithm','خوارزمية','basics','The algorithm processes the data efficiently.','الخوارزمية تعالج البيانات بكفاءة.'],
+['Variable','متغير','basics','This variable stores the user name.','هذا المتغير يخزن اسم المستخدم.'],
+['Function','دالة','basics','This function returns a calculated value.','هذه الدالة ترجع قيمة محسوبة.'],
+['Loop','حلقة تكرارية','basics','The loop runs ten times.','الحلقة تعمل عشر مرات.'],
+['Condition','شرط','basics','The condition checks if the user is logged in.','الشرط يتحقق من تسجيل دخول المستخدم.'],
+['Array','مصفوفة','basics','The array holds five elements.','المصفوفة تحمل خمسة عناصر.'],
+['String','سلسلة نصية','basics','A string is a sequence of characters.','السلسلة النصية تسلسل من الحروف.'],
+['Integer','عدد صحيح','basics','The method accepts an integer value.','الدالة تقبل قيمة عدد صحيح.'],
+['Boolean','قيمة منطقية','basics','The flag is a boolean: true or false.','العلامة قيمة منطقية: صح أو خطأ.'],
+['Class','صنف','basics','This class defines a user object.','هذا الصنف يعرف كائن المستخدم.'],
+['Object','كائن','basics','Each object has its own properties.','كل كائن له خصائصه الخاصة.'],
+['Parameter','معامل','basics','Pass the file name as a parameter.','مرر اسم الملف كمعامل.'],
+['Return value','قيمة مرجعة','basics','Check the return value of the function.','تحقق من القيمة المرجعة للدالة.'],
+['Syntax','صياغة','basics','There is a syntax error on line five.','يوجد خطأ صياغة في السطر الخامس.'],
+['Comment','تعليق','basics','Write a comment to explain this block.','اكتب تعليقاً لشرح هذه الكتلة.'],
+['Compiler','مترجم','basics','The compiler translates code into machine language.','المترجم يترجم الكود إلى لغة الآلة.'],
+['Runtime','وقت التشغيل','basics','The error happens at runtime.','الخطأ يحدث وقت التشغيل.'],
+['Debug','تصحيح الأخطاء','prog','Let me debug this issue.','دعني أصحح هذه المشكلة.'],
+['Compile','ترجمة الكود','prog','The code compiles without warnings.','الكود يترجم بدون تحذيرات.'],
+['Execute','تنفيذ','prog','Execute the script to start the server.','نفذ السكربت لبدء الخادم.'],
+['Repository','مستودع','prog','I pushed the code to the repository.','رفعت الكود إلى المستودع.'],
+['Branch','فرع','prog','Create a new branch for this feature.','أنشئ فرعاً جديداً لهذه الميزة.'],
+['Commit','إيداع','prog','Each commit should have a clear message.','كل إيداع يجب أن يكون له رسالة واضحة.'],
+['Merge','دمج','prog','Merge the branch into main after review.','ادمج الفرع في الرئيسي بعد المراجعة.'],
+['Pull request','طلب سحب','prog','Could you review my pull request?','هل يمكنك مراجعة طلب السحب الخاص بي؟'],
+['Refactoring','إعادة هيكلة','prog','I need to refactor this code.','أحتاج إعادة هيكلة هذا الكود.'],
+['Framework','إطار عمل','prog','We built the app with a modern framework.','بنينا التطبيق بإطار عمل حديث.'],
+['Library','مكتبة','prog','This library handles date formatting.','هذه المكتبة تتعامل مع تنسيق التواريخ.'],
+['Dependency','اعتمادية','prog','The app cannot run without dependencies.','التطبيق لا يعمل بدون اعتماديات.'],
+['Package','حزمة','prog','Install the package with the package manager.','ثبت الحزمة بمدير الحزم.'],
+['Version control','نظام إدارة الإصدارات','prog','We use version control for every project.','نستخدم نظام إدارة الإصدارات في كل مشروع.'],
+['Code review','مراجعة الكود','prog','Could you help me with this code review?','هل يمكنك مساعدتي في مراجعة هذا الكود؟'],
+['Unit test','اختبار وحدة','prog','We should write unit tests for this module.','يجب أن نكتب اختبارات وحدة لهذه الوحدة.'],
+['Exception','استثناء','prog','We need to handle the exception.','نحتاج معالجة الاستثناء.'],
+['Stack trace','تتبع المكدس','prog','Read the stack trace to find the error.','اقرأ تتبع المكدس لتجد الخطأ.'],
+['Memory leak','تسرب ذاكرة','prog','There is a memory leak in the service.','هناك تسرب ذاكرة في الخدمة.'],
+['Performance','أداء','prog','We are experiencing performance degradation under load.','نواجه تدهوراً في الأداء تحت الحمل.'],
+['Bottleneck','نقطة اختناق','prog','I will run the profiler to identify the bottleneck.','سأشغل المحلل لتحديد نقطة الاختناق.'],
+['Hotfix','إصلاح عاجل','prog','I will create a hotfix for this critical bug.','سأنشئ إصلاحاً عاجلاً لهذا الخطأ الحرج.'],
+['Deployment','نشر','prog','When will the deployment be completed?','متى سيكتمل النشر؟'],
+['Server','خادم','web','The server handles requests.','الخادم يتعامل مع الطلبات.'],
+['Client','عميل','web','The client sends a request to the server.','العميل يرسل طلباً إلى الخادم.'],
+['Request','طلب','web','The request timed out after thirty seconds.','انتهت مهلة الطلب بعد ثلاثين ثانية.'],
+['Response','استجابة','web','The response contains the user data.','الاستجابة تحتوي بيانات المستخدم.'],
+['API','واجهة برمجة التطبيقات','web','The API returns JSON data.','الواجهة البرمجية ترجع بيانات JSON.'],
+['Endpoint','نقطة نهاية','web','The API endpoint is returning a 404 error.','نقطة النهاية ترجع خطأ 404.'],
+['Database','قاعدة بيانات','web','The database stores user information securely.','قاعدة البيانات تخزن معلومات المستخدمين بأمان.'],
+['Query','استعلام','web','The database query is taking too long.','استعلام قاعدة البيانات يستغرق وقتاً طويلاً.'],
+['Cache','تخزين مؤقت','web','We should implement caching to reduce database load.','يجب أن ننفذ التخزين المؤقت لتقليل حمل قاعدة البيانات.'],
+['Cookie','ملف تعريف ارتباط','web','The site stores a session cookie.','الموقع يخزن ملف تعريف ارتباط للجلسة.'],
+['Session','جلسة','web','Your session expires after one hour.','جلستك تنتهي بعد ساعة واحدة.'],
+['Frontend','واجهة أمامية','web','The frontend is built with modern JavaScript.','الواجهة الأمامية مبنية بجافاسكربت حديث.'],
+['Backend','واجهة خلفية','web','Who is responsible for the backend?','من المسؤول عن الواجهة الخلفية؟'],
+['Full stack','مطور شامل','web','A full stack developer works on both ends.','المطور الشامل يعمل على الطرفين.'],
+['Domain','نطاق','web','We registered a new domain for the project.','سجلنا نطاقاً جديداً للمشروع.'],
+['Hosting','استضافة','web','The hosting plan includes daily backups.','خطة الاستضافة تشمل نسخاً احتياطية يومية.'],
+['Load balancer','موزع حمل','web','The load balancer distributes traffic across servers.','موزع الحمل يوزع الحركة عبر الخوادم.'],
+['Middleware','برمجية وسيطة','web','The middleware checks authentication first.','البرمجية الوسيطة تتحقق من المصادقة أولاً.'],
+['Container','حاوية','web','Each service runs in its own container.','كل خدمة تعمل في حاويتها الخاصة.'],
+['Microservices','خدمات مصغرة','web','The microservices architecture improved our scalability.','بنية الخدمات المصغرة حسنت قابلية التوسع.'],
+['Scalability','قابلية التوسع','web','Scalability matters when traffic grows.','قابلية التوسع مهمة عندما تزيد الحركة.'],
+['DevOps','مطورو العمليات','web','The DevOps team manages the pipeline.','فريق مطوري العمليات يدير خط الأنابيب.'],
+['Pipeline','خط أنابيب','web','The CI pipeline runs tests on each commit.','خط الأنابيب يشغل الاختبارات مع كل إيداع.'],
+['Log file','ملف سجل','web','Where are the log files stored?','أين تخزن ملفات السجلات؟'],
+['Vulnerability','ثغرة أمنية','sec','The penetration test revealed several critical vulnerabilities.','اختبار الاختراق كشف عدة ثغرات حرجة.'],
+['Exploit','استغلال الثغرة','sec','The exploit targets an old version.','الاستغلال يستهدف نسخة قديمة.'],
+['Penetration testing','اختبار الاختراق','sec','We hired a team for penetration testing.','استأجرنا فريقاً لاختبار الاختراق.'],
+['Firewall','جدار ناري','sec','The data passes through the firewall.','البيانات تمر عبر الجدار الناري.'],
+['Encryption','تشفير','sec','We should encrypt sensitive data at rest.','يجب أن نشفر البيانات الحساسة أثناء التخزين.'],
+['Malware','برمجية خبيثة','sec','The scan detected malware on the machine.','الفحص اكتشف برمجية خبيثة على الجهاز.'],
+['Phishing','تصيد احتيالي','sec','Do not click links in phishing emails.','لا تضغط الروابط في رسائل التصيد.'],
+['Zero-day','ثغرة يوم الصفر','sec','A zero-day exploit has no patch yet.','استغلال يوم الصفر لا يوجد له إصلاح بعد.'],
+['Ransomware','برنامج فدية','sec','Ransomware encrypts your files and demands payment.','برنامج الفدية يشفر ملفاتك ويطلب دفعاً.'],
+['DDoS attack','هجوم حرمان من الخدمة','sec','The DDoS attack took the site offline.','هجوم الحرمان من الخدمة أسقط الموقع.'],
+['SQL injection','حقن SQL','sec','Use parameterized queries to prevent SQL injection.','استخدم الاستعلامات المعاملة لمنع حقن SQL.'],
+['Two-factor authentication','مصادقة ثنائية','sec','Let us implement two-factor authentication.','دعنا ننفذ المصادقة الثنائية.'],
+['White hat hacker','هاكر أخلاقي','sec','A white hat hacker works with permission.','الهاكر الأخلاقي يعمل بإذن.'],
+['Black hat hacker','هاكر غير أخلاقي','sec','A black hat hacker breaks the law.','الهاكر غير الأخلاقي يخالف القانون.'],
+['Social engineering','هندسة اجتماعية','sec','Social engineering tricks people, not systems.','الهندسة الاجتماعية تخدع الناس لا الأنظمة.'],
+['Payload','حمولة','sec','The payload executes after the file opens.','الحمولة تنفذ بعد فتح الملف.'],
+['Backdoor','باب خلفي','sec','The attacker installed a backdoor on the server.','المهاجم زرع باباً خلفياً على الخادم.'],
+['Rootkit','أدوات جذر خفية','sec','A rootkit hides deep inside the system.','أدوات الجذر تختبئ بعمق داخل النظام.'],
+['Botnet','شبكة روبوتات','sec','The botnet controls thousands of devices.','شبكة الروبوتات تسيطر على آلاف الأجهزة.'],
+['Keylogger','مسجل لوحة مفاتيح','sec','A keylogger records everything you type.','مسجل لوحة المفاتيح يسجل كل ما تكتبه.'],
+['Red team','الفريق الأحمر','sec','The red team attacks to test our defenses.','الفريق الأحمر يهاجم لاختبار دفاعاتنا.'],
+['Blue team','الفريق الأزرق','sec','The blue team defends the network.','الفريق الأزرق يدافع عن الشبكة.'],
+['Buffer overflow','تجاوز سعة المخزن المؤقت','sec','The buffer overflow vulnerability needs to be patched.','يجب إصلاح ثغرة تجاوز سعة المخزن المؤقت.'],
+['SSL certificate','شهادة SSL','sec','We need to update the SSL certificates before they expire.','نحتاج تحديث شهادات SSL قبل انتهائها.'],
+['Authentication','مصادقة','sec','Authentication proves who you are.','المصادقة تثبت من أنت.'],
+['Authorization','تخويل','sec','Authorization decides what you can do.','التخويل يحدد ما يمكنك فعله.'],
+['Input validation','التحقق من المدخلات','sec','We need to add input validation to prevent this error.','نحتاج إضافة التحقق من المدخلات لمنع هذا الخطأ.'],
+['Meeting','اجتماع','work','Can we schedule a meeting to discuss this?','هل يمكننا جدولة اجتماع لمناقشة هذا؟'],
+['Deadline','موعد نهائي','work','We must finish before the deadline.','يجب أن ننتهي قبل الموعد النهائي.'],
+['Task','مهمة','work','I am blocked on this task.','أنا عالق في هذه المهمة.'],
+['Feature','ميزة','work','What is the ETA for this feature?','ما الوقت المتوقع لانتهاء هذه الميزة؟'],
+['Bug','خطأ برمجي','work','The build failed because of a bug.','فشلت البنية بسبب خطأ برمجي.'],
+['Release','إصدار','work','The team released the update last week.','الفريق أصدر التحديث الأسبوع الماضي.'],
+['Sprint','دورة عمل','work','We plan the sprint every two weeks.','نخطط دورة العمل كل أسبوعين.'],
+['Agile','منهجية مرنة','work','Our team follows the agile methodology.','فريقنا يتبع المنهجية المرنة.'],
+['Standup','اجتماع يومي قصير','work','The standup starts at nine every morning.','الاجتماع اليومي يبدأ التاسعة صباحاً.'],
+['Documentation','توثيق','work','According to the documentation, this flag is required.','وفقاً للتوثيق، هذه العلامة مطلوبة.'],
+['Requirements','متطلبات','work','Read the requirements before you start.','اقرأ المتطلبات قبل أن تبدأ.'],
+['Feedback','تغذية راجعة','work','Thanks for the feedback on my code.','شكراً على التغذية الراجعة على كودي.'],
+['Pair programming','برمجة زوجية','work','Would you like to pair program on this feature?','هل تريد البرمجة الزوجية على هذه الميزة؟'],
+['Codebase','قاعدة الكود','work','Can you walk me through the codebase?','هل يمكنك إرشادي خلال قاعدة الكود؟'],
+['Maintainability','قابلية الصيانة','work','Clean code improves maintainability.','الكود النظيف يحسن قابلية الصيانة.'],
+['Follow up','متابعة','work','I will follow up with an email.','سأتابع برسالة بريد إلكتروني.'],
+['Estimate','تقدير','work','Give me an estimate for this task.','أعطني تقديراً لهذه المهمة.'],
+['Overtime','عمل إضافي','work','We worked overtime to fix the outage.','عملنا وقتاً إضافياً لإصلاح الانقطاع.'],
+['Onboarding','تهيئة الموظف الجديد','work','Onboarding takes about two weeks.','تهيئة الموظف الجديد تستغرق أسبوعين تقريباً.'],
+['Outage','انقطاع خدمة','work','The outage was due to a network failure.','الانقطاع كان بسبب عطل في الشبكة.']
+];
+
+/* الجمل المصنفة */
+const PHRASE_GROUPS = [
+ {id:'tech', name:'جمل تقنية', items:[
+  ['I need to refactor this code.','أحتاج إعادة هيكلة هذا الكود.'],
+  ['Let me debug this issue.','دعني أصحح هذه المشكلة.'],
+  ['We should optimize the algorithm.','يجب أن نحسن الخوارزمية.'],
+  ['The server is down.','الخادم معطل.'],
+  ['I will push the code to the repository.','سأرفع الكود إلى المستودع.'],
+  ['We need to handle the exception.','نحتاج معالجة الاستثناء.'],
+  ['Let us create a new branch for this feature.','لننشئ فرعاً جديداً لهذه الميزة.'],
+  ['The build failed due to compilation errors.','فشلت البنية بسبب أخطاء الترجمة.'],
+  ['The microservices architecture improved our scalability.','بنية الخدمات المصغرة حسنت قابلية التوسع.'],
+  ['The algorithm has a time complexity of O(n log n).','للخوارزمية تعقيد زمني O(n log n).']
+ ]},
+ {id:'social', name:'جمل اجتماعية', items:[
+  ['Could you review my pull request?','هل يمكنك مراجعة طلب السحب الخاص بي؟'],
+  ['I will be available for a call in ten minutes.','سأكون متاحاً لمكالمة خلال عشر دقائق.'],
+  ['Let us sync up on the project status.','دعنا نتزامن حول حالة المشروع.'],
+  ['I am blocked on this task.','أنا عالق في هذه المهمة.'],
+  ['What is the ETA for this feature?','ما الوقت المتوقع لانتهاء هذه الميزة؟'],
+  ['Can you walk me through the codebase?','هل يمكنك إرشادي خلال قاعدة الكود؟'],
+  ['I will follow up with an email.','سأتابع برسالة بريد إلكتروني.'],
+  ['What do you think about this approach?','ما رأيك في هذا النهج؟'],
+  ['Can we schedule a meeting to discuss this?','هل يمكننا جدولة اجتماع لمناقشة هذا؟'],
+  ['Have you tested the latest build?','هل جربت البنية الأخيرة؟']
+ ]},
+ {id:'debug', name:'وصف المشاكل وحلها', items:[
+  ['The application is throwing a null pointer exception.','التطبيق يرمي استثناء مؤشر فارغ.'],
+  ['There is a memory leak in the service.','هناك تسرب ذاكرة في الخدمة.'],
+  ['The database connection is timing out.','اتصال قاعدة البيانات تنتهي مهلته.'],
+  ['The API is returning a 500 internal server error.','الواجهة البرمجية ترجع خطأ خادم داخلي 500.'],
+  ['The UI is not rendering correctly on mobile devices.','واجهة المستخدم لا تعرض بشكل صحيح على الجوال.'],
+  ['Let me add some logging to debug this issue.','دعني أضيف تسجيلاً لتصحيح هذه المشكلة.'],
+  ['I will roll back to the previous stable version.','سأرجع إلى النسخة المستقرة السابقة.'],
+  ['Let us check the server logs for more details.','دعنا نتحقق من سجلات الخادم لمزيد من التفاصيل.'],
+  ['We should add more test cases to cover this scenario.','يجب أن نضيف حالات اختبار لتغطية هذا السيناريو.']
+ ]},
+ {id:'security', name:'جمل أمنية', items:[
+  ['We need to sanitize the user input.','نحتاج تطهير مدخلات المستخدم.'],
+  ['Let us implement two-factor authentication.','دعنا ننفذ المصادقة الثنائية.'],
+  ['We should encrypt sensitive data at rest and in transit.','يجب تشفير البيانات الحساسة تخزيناً ونقلاً.'],
+  ['The penetration test revealed several critical vulnerabilities.','اختبار الاختراق كشف عدة ثغرات حرجة.'],
+  ['Never share your password with anyone.','لا تشارك كلمة مرورك مع أحد أبداً.'],
+  ['This email looks like a phishing attempt.','هذه الرسالة تبدو محاولة تصيد.']
+ ]}
+];
+
+/* قواعد: حروف الجر */
+const PREPOSITIONS = [
+ ['in','للمكان المغلق والزمان','I work in an office.','أعمل في مكتب.'],
+ ['on','للسطح والتواريخ','The file is on the desktop.','الملف على سطح المكتب.'],
+ ['at','للمواقع الدقيقة والوقت','Meet me at the server room.','قابلني عند غرفة الخوادم.'],
+ ['by','للعامل والوسيلة','This code was written by Ahmed.','هذا الكود كتبه أحمد.'],
+ ['with','للمصاحبة والأدوات','Fix the bug with this tool.','أصلح الخطأ بهذه الأداة.'],
+ ['for','للغرض والمدة','This function is for validation.','هذه الدالة للتحقق.'],
+ ['from','للمصدر والبداية','I received an email from the client.','استلمت بريداً من العميل.'],
+ ['to','للاتجاه والغاية','Send the data to the server.','أرسل البيانات إلى الخادم.'],
+ ['through','خلال','The data passes through the firewall.','البيانات تمر خلال الجدار الناري.'],
+ ['between','بين اثنين','The connection between client and server is secure.','الاتصال بين العميل والخادم آمن.'],
+ ['within','داخل','Find the error within the codebase.','جد الخطأ داخل قاعدة الكود.'],
+ ['without','بدون','The app cannot run without dependencies.','التطبيق لا يعمل بدون اعتماديات.']
+];
+const PREP_QUIZ = [
+ ['Send the data ___ the server.','to',['in','on','by']],
+ ['The file is ___ the desktop.','on',['in','at','to']],
+ ['I work ___ an office.','in',['on','at','by']],
+ ['This code was written ___ Ahmed.','by',['with','from','to']],
+ ['Meet me ___ the server room.','at',['in','on','to']],
+ ['The app cannot run ___ dependencies.','without',['within','between','through']],
+ ['The data passes ___ the firewall.','through',['across','between','at']],
+ ['I received an email ___ the client.','from',['to','by','with']],
+ ['This function is ___ validation.','for',['to','with','by']],
+ ['Find the error ___ the codebase.','within',['without','between','through']]
+];
+
+/* الأزمنة */
+const TENSES = [
+ ['المضارع البسيط','I code every day.','أكتب كود كل يوم.'],
+ ['المضارع المستمر','I am coding now.','أكتب كود الآن.'],
+ ['الماضي البسيط','I coded yesterday.','كتبت كوداً أمس.'],
+ ['المستقبل البسيط','I will code tomorrow.','سأكتب كوداً غداً.'],
+ ['المضارع التام','I have coded for five years.','أكتب كوداً منذ خمس سنوات.'],
+ ['الماضي المستمر','I was coding when you called.','كنت أكتب كوداً عندما اتصلت.']
+];
+
+/* جمل لعبة الترتيب */
+const SCRAMBLE_SENTENCES = [
+ 'I need to debug this issue',
+ 'The server handles requests',
+ 'We should write unit tests',
+ 'The database stores user information',
+ 'Let us implement two factor authentication',
+ 'The team released the update last week',
+ 'I will push the code to the repository',
+ 'The build failed due to compilation errors',
+ 'We use version control for every project',
+ 'The load balancer distributes traffic across servers'
+];
+
+/* أمثلة كود مع شرح */
+const CODE_EXAMPLES = [
+ {title:'دالة تفحص عدداً أولياً', lang:'JavaScript', code:
+`// Function to check if a number is prime
+function isPrime(n) {
+  if (n <= 1) return false;
+  for (let i = 2; i < n; i++) {
+    if (n % i === 0) return false;
+  }
+  return true;
+}
+
+// Call the function and log the result
+console.log(isPrime(17)); // Output: true`,
+  note:'لاحظ التعليقات بالإنجليزية: check يعني يفحص، prime يعني أولي، return يعني يرجع.'},
+ {title:'نقطة نهاية مع معالجة أخطاء', lang:'JavaScript (Express)', code:
+`// Example of API endpoint with error handling
+app.get('/api/users/:id', async (req, res) => {
+  try {
+    const userId = req.params.id;
+    if (!isValidId(userId)) {
+      return res.status(400).json({ error: 'Invalid user ID' });
+    }
+    const user = await User.findById(userId);
+    if (!user) {
+      return res.status(404).json({ error: 'User not found' });
+    }
+    res.json(user);
+  } catch (error) {
+    console.error('Error fetching user:', error);
+    res.status(500).json({ error: 'Internal server error' });
+  }
+});`,
+  note:'error handling يعني معالجة الأخطاء، invalid يعني غير صالح، fetch يعني يجلب.'},
+ {title:'حقن SQL: الخطر والحل', lang:'SQL / JavaScript', code:
+`// UNSAFE: Concatenating user input directly into query
+const query = "SELECT * FROM users WHERE username = '" + username + "'";
+
+// SAFE: Using parameterized queries
+const query = "SELECT * FROM users WHERE username = ?";
+const result = await db.execute(query, [username]);`,
+  note:'unsafe يعني غير آمن، safe يعني آمن، parameterized يعني مُعامَل. الفرق بينهما يمنع حقن SQL.'}
+];
+
+/* المنهج: وحدات ودروس */
+const UNITS = [
+ {name:'الوحدة الأولى: الأساسيات', desc:'لبنات اللغة التي تحتاجها قبل أي مصطلح تقني', lessons:[
+  {id:'l1', title:'تركيب الجملة الإنجليزية', desc:'فاعل + فعل + مفعول بأمثلة برمجية', type:'grammar', icon:'structure',
+   body:'structure'},
+  {id:'l2', title:'حروف الجر', desc:'in وon وat وباقي الحروف بأمثلة تقنية', type:'grammar', icon:'prep', body:'prepositions'},
+  {id:'l3', title:'الأزمنة الأساسية', desc:'المضارع والماضي والمستقبل في شغل البرمجة', type:'grammar', icon:'clock', body:'tenses'},
+  {id:'l4', title:'أول 20 كلمة برمجية', desc:'متغير ودالة وحلقة ومصفوفة', type:'vocab', icon:'book', cat:'basics'},
+  {id:'l5', title:'اختبار الوحدة الأولى', desc:'أسئلة من كل دروس الوحدة', type:'quiz', icon:'quiz', unit:0}
+ ]},
+ {name:'الوحدة الثانية: لغة المبرمج', desc:'المفردات والجمل التي تسمعها كل يوم في الشغل', lessons:[
+  {id:'l6', title:'مفردات البرمجة اليومية', desc:'debug وcommit وmerge وغيرها', type:'vocab', icon:'code', cat:'prog'},
+  {id:'l7', title:'مفردات الويب والخوادم', desc:'server وAPI وdatabase', type:'vocab', icon:'globe', cat:'web'},
+  {id:'l8', title:'جمل بيئة العمل', desc:'جمل تقنية واجتماعية للشغل اليومي', type:'phrases', icon:'chat', groups:['tech','social']},
+  {id:'l9', title:'وصف المشاكل وحلها', desc:'جمل debugging الأساسية', type:'phrases', icon:'bug', groups:['debug']},
+  {id:'l10', title:'قراءة الكود بالإنجليزية', desc:'أمثلة كود حقيقية مع شرح', type:'code', icon:'file'},
+  {id:'l11', title:'اختبار الوحدة الثانية', desc:'أسئلة من كل دروس الوحدة', type:'quiz', icon:'quiz', unit:1}
+ ]},
+ {name:'الوحدة الثالثة: الأمن السيبراني', desc:'مصطلحات الهاكرز والحماية', lessons:[
+  {id:'l12', title:'مفردات الأمن السيبراني', desc:'vulnerability وencryption وfirewall', type:'vocab', icon:'shield', cat:'sec'},
+  {id:'l13', title:'مصطلحات الهاكرز', desc:'white hat وpayload وbackdoor', type:'vocab', icon:'mask', cat:'sec', offset:12},
+  {id:'l14', title:'الجمل الأمنية', desc:'جمل تقرأها في تقارير الاختراق', type:'phrases', icon:'lock', groups:['security']},
+  {id:'l15', title:'مفردات بيئة العمل', desc:'sprint وdeadline وcodebase', type:'vocab', icon:'briefcase', cat:'work'},
+  {id:'l16', title:'الاختبار النهائي', desc:'اختبار شامل من المنهج كله', type:'quiz', icon:'trophy', unit:'all'}
+ ]}
+];
+
+/* ================== أيقونات SVG ================== */
+const IC = {
+ book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+ code:'<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+ globe:'<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+ shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+ briefcase:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+ check:'<polyline points="20 6 9 17 4 12"/>',
+ lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+ clock:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+ structure:'<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>',
+ prep:'<path d="M4 7V4h16v3"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>',
+ quiz:'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+ trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a2 2 0 0 0 0 4h3M17 6h3a2 2 0 0 1 0 4h-3"/>',
+ chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+ bug:'<rect x="8" y="6" width="8" height="14" rx="4"/><path d="M9 6a3 3 0 0 1 6 0M2 12h6M16 12h6M4 6l4 3M20 6l-4 3M4 20l4-4M20 20l-4-4"/>',
+ file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>',
+ mask:'<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>',
+ cards:'<rect x="3" y="5" width="13" height="15" rx="2"/><path d="M16 8h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9"/>',
+ keyboard:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"/>',
+ match:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+ sort:'<path d="M11 5h10M11 9h7M11 13h4"/><path d="M3 17l3 3 3-3M6 5v15"/>',
+ heart:'<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
+ sound:'<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+ zap:'<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+ star:'<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+ flame:'<path d="M12 2c1 4-4 6-4 10a4 4 0 0 0 8 0c0-1-.5-2-1-2.5C14 8 13 5 12 2z"/>',
+ back:'<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>',
+ refresh:'<polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>',
+ bulb:'<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/>'
+};
+function icon(n, sw){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(sw||2)+'" stroke-linecap="round" stroke-linejoin="round">'+(IC[n]||IC.book)+'</svg>';}
+
+/* ================== الحالة ================== */
+const LS='e4dev_state_v1';
+let S;
+function defaultState(){return {
+ xp:0, theme:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light',
+ doneLessons:[], best:{}, plan:null, streak:{count:0,last:null},
+ knownWords:[], dailyWordDate:null, dailyWordIdx:0, activity:{}
+};}
+function load(){try{S=Object.assign(defaultState(),JSON.parse(localStorage.getItem(LS)||'{}'));}catch(e){S=defaultState();}}
+function save(){localStorage.setItem(LS,JSON.stringify(S));}
+function todayKey(){return new Date().toISOString().slice(0,10);}
+function touchActivity(){
+ const t=todayKey(); S.activity[t]=(S.activity[t]||0)+1;
+ if(S.streak.last!==t){
+   const y=new Date(); y.setDate(y.getDate()-1);
+   S.streak.count=(S.streak.last===y.toISOString().slice(0,10))?S.streak.count+1:1;
+   S.streak.last=t;
+ }
+ save();
+}
+function addXP(n){S.xp+=n; save(); renderStats();}
+function level(){return Math.floor(S.xp/100)+1;}
+function toast(msg,ic){
+ const t=document.getElementById('toast');
+ t.innerHTML=icon(ic||'check')+'<span></span>';
+ t.querySelector('span').textContent=msg;
+ t.classList.add('show'); clearTimeout(t._h);
+ t._h=setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+/* ================== التوجيه والمظهر ================== */
+const VIEWS=['home','lessons','vocab','games','phrases','plan'];
+function go(v){
+ if(!VIEWS.includes(v)) v='home';
+ location.hash=v;
+}
+function applyRoute(){
+ let v=(location.hash||'#home').slice(1);
+ if(!VIEWS.includes(v)) v='home';
+ VIEWS.forEach(x=>document.getElementById('view-'+x).classList.toggle('active',x===v));
+ document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active',a.dataset.nav===v));
+ document.getElementById('navLinks').classList.remove('open');
+ if(v==='home') renderHome();
+ if(v==='lessons') renderLessons();
+ if(v==='vocab') renderVocab();
+ if(v==='games') renderGamesMenu();
+ if(v==='phrases') renderPhrases();
+ if(v==='plan') renderPlan();
+ window.scrollTo({top:0});
+}
+function setTheme(t){
+ S.theme=t; document.documentElement.setAttribute('data-theme',t); save();
+ document.getElementById('themeIconMoon').style.display=t==='dark'?'none':'block';
+ document.getElementById('themeIconSun').style.display=t==='dark'?'block':'none';
+}
+
+/* ================== لوحتي ================== */
+function renderStats(){
+ const el=document.getElementById('heroStats');
+ el.innerHTML=
+  '<div class="stat-pill"><span class="num">'+S.xp+'</span><span class="lbl">نقطة خبرة</span></div>'+
+  '<div class="stat-pill"><span class="num">'+level()+'</span><span class="lbl">المستوى</span></div>'+
+  '<div class="stat-pill"><span class="num">'+S.streak.count+'</span><span class="lbl">أيام متتالية</span></div>'+
+  '<div class="stat-pill"><span class="num">'+S.doneLessons.length+'</span><span class="lbl">درس مكتمل</span></div>';
+ const h=new Date().getHours();
+ document.getElementById('heroGreeting').textContent=
+  (h<12?'صباح الخير':h<18?'مساء الخير':'مساء النور')+'! واصل تعلمك';
+}
+function renderHome(){
+ renderStats();
+ touchActivity();
+ /* كلمة اليوم */
+ const dayNum=Math.floor((Date.now()/86400000));
+ let idx=dayNum%WORDS.length;
+ const w=WORDS[idx];
+ document.getElementById('dailyWord').innerHTML=
+  '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">'+
+   '<span class="w-en mono" style="font-size:1.4rem;font-weight:800">'+esc(w[0])+'</span>'+
+   speakBtn(w[0])+
+   '<span class="tag">'+CATS[w[2]].name+'</span></div>'+
+  '<div style="font-weight:700;color:var(--primary);margin-bottom:8px">'+esc(w[1])+'</div>'+
+  '<div class="example-line"><span class="en mono">'+esc(w[3])+'</span></div>'+
+  '<div class="muted" style="font-size:.88rem">'+esc(w[4])+'</div>';
+ /* نشاط الأسبوع */
+ const days=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+ let wp='<div style="display:flex;gap:8px;align-items:flex-end;height:90px;margin-top:8px">';
+ for(let i=6;i>=0;i--){
+  const d=new Date(); d.setDate(d.getDate()-i);
+  const k=d.toISOString().slice(0,10); const v=Math.min(S.activity[k]||0,10);
+  wp+='<div style="flex:1;text-align:center">'+
+     '<div style="height:'+Math.max(6,v*8)+'px;background:'+(v?'linear-gradient(180deg,var(--primary),var(--primary2))':'var(--border)')+';border-radius:6px 6px 0 0"></div>'+
+     '<div class="muted" style="font-size:.7rem;margin-top:4px">'+days[d.getDay()]+'</div></div>';
+ }
+ wp+='</div>';
+ document.getElementById('weeklyProgress').innerHTML=wp;
+ /* تابع من حيث توقفت */
+ const next=UNITS.flatMap(u=>u.lessons).find(l=>!S.doneLessons.includes(l.id));
+ let cr='';
+ if(next){
+  cr='<div class="lesson" data-lesson="'+next.id+'"><div class="l-icon">'+icon(next.icon)+'</div>'+
+     '<div class="l-body"><div class="l-title">'+next.title+'</div><div class="l-desc">'+next.desc+'</div></div>'+
+     '<button class="btn small">ابدأ</button></div>';
+ } else {
+  cr='<div class="card"><p style="font-weight:700">أنهيت المنهج كله، ممتاز!</p><p class="muted">راجع المفردات أو العب لتثبيت ما تعلمته.</p></div>';
+ }
+ document.getElementById('continueRow').innerHTML=cr;
+ /* لماذا */
+ const why=[
+  ['code','التوثيق كله بالإنجليزية','أغلب التوثيق الرسمي للغات والأدوات مكتوب بالإنجليزية أولاً.'],
+  ['chat','شغل مع فرق عالمية','الاجتماعات والمراسلات مع العملاء والفرق الدولية تكون بالإنجليزية.'],
+  ['zap','حل المشاكل أسرع','رسائل الأخطاء وإجابات المجتمع التقني بالإنجليزية في الغالب.']
+ ];
+ document.getElementById('whyCards').innerHTML=why.map(x=>
+  '<div class="card"><h3>'+icon(x[0])+x[1]+'</h3><p class="muted">'+x[2]+'</p></div>').join('');
+ bindLessonClicks(document.getElementById('continueRow'));
+}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function speakBtn(text){
+ return '<button class="speak-btn" data-say="'+esc(text)+'" aria-label="استمع">'+icon('sound')+'</button>';
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-say]');
+ if(b){
+  const u=new SpeechSynthesisUtterance(b.dataset.say);
+  u.lang='en-US'; u.rate=.9; speechSynthesis.cancel(); speechSynthesis.speak(u);
+ }
+ const g=e.target.closest('[data-goto]');
+ if(g) go(g.dataset.goto);
+});
+
+/* ================== الدروس ================== */
+let currentLesson=null;
+function lessonDone(id){return S.doneLessons.includes(id);}
+function lessonLocked(idx){
+ if(idx===0) return false;
+ const all=UNITS.flatMap(u=>u.lessons);
+ return !lessonDone(all[idx-1].id);
+}
+function renderLessons(){
+ const all=UNITS.flatMap(u=>u.lessons);
+ const done=S.doneLessons.length;
+ document.getElementById('lessonsProgressText').textContent=done+' من '+all.length+' درساً';
+ document.getElementById('lessonsProgressBar').style.width=(done/all.length*100)+'%';
+ let html='', gi=0;
+ UNITS.forEach((u,ui)=>{
+  html+='<div class="unit"><div class="unit-head"><div class="u-num">'+(ui+1)+'</div><div><div style="font-weight:800">'+u.name+'</div><div style="font-size:.82rem;opacity:.85">'+u.desc+'</div></div></div>';
+  u.lessons.forEach(l=>{
+   const locked=lessonLocked(gi), dn=lessonDone(l.id);
+   html+='<div class="lesson'+(dn?' done':'')+(locked?' locked':'')+'" data-lesson="'+l.id+'">'+
+    '<div class="l-icon">'+icon(dn?'check':(locked?'lock':l.icon))+'</div>'+
+    '<div class="l-body"><div class="l-title">'+l.title+'</div><div class="l-desc">'+l.desc+'</div></div>'+
+    (locked?'<span class="tag">مغلق</span>':'<button class="btn small '+(dn?'ghost':'')+'">'+(dn?'مراجعة':'ابدأ')+'</button>')+
+   '</div>';
+   gi++;
+  });
+  html+='</div>';
+ });
+ document.getElementById('unitsList').innerHTML=html;
+ bindLessonClicks(document.getElementById('unitsList'));
+}
+function bindLessonClicks(root){
+ root.querySelectorAll('[data-lesson]').forEach(el=>{
+  el.addEventListener('click',()=>{
+   const all=UNITS.flatMap(u=>u.lessons);
+   const l=all.find(x=>x.id===el.dataset.lesson);
+   const idx=all.indexOf(l);
+   if(lessonLocked(idx)){toast('أنه الدرس السابق أولاً','lock');return;}
+   openLesson(l);
+  });
+ });
+}
+function openLesson(l){
+ currentLesson=l;
+ document.getElementById('lessonModalTitle').textContent=l.title;
+ const body=document.getElementById('lessonModalBody');
+ let html='';
+ if(l.body==='structure'){
+  html='<p>الجملة الإنجليزية تتكون عادة من: <b>فاعل + فعل + مفعول</b> (Subject + Verb + Object)</p>'+
+   '<div class="grammar-box"><h4>جمل بسيطة</h4>'+
+   exLine('I write code.','أنا أكتب كود.')+exLine('She fixes bugs.','هي تصلح الأخطاء.')+
+   exLine('We learn programming.','نحن نتعلم البرمجة.')+exLine('The developer created an application.','المطور أنشأ تطبيقاً.')+'</div>'+
+   '<div class="grammar-box"><h4>جمل تقنية</h4>'+
+   exLine('The algorithm processes the data efficiently.','الخوارزمية تعالج البيانات بكفاءة.')+
+   exLine('Our team deployed the new feature yesterday.','فريقنا نشر الميزة الجديدة أمس.')+
+   exLine('The database stores user information securely.','قاعدة البيانات تخزن معلومات المستخدمين بأمان.')+'</div>';
+ } else if(l.body==='prepositions'){
+  html='<p>حروف الجر تربط الكلمات ببعضها. هذه أهمها بأمثلة تقنية:</p><table class="word-table"><tr><th>حرف الجر</th><th>الاستخدام</th><th>مثال</th></tr>'+
+   PREPOSITIONS.map(p=>'<tr><td class="mono" style="font-weight:700;color:var(--primary)">'+p[0]+'</td><td>'+p[1]+'</td><td><span class="mono">'+p[2]+'</span> '+speakBtn(p[2])+'<br><span class="muted" style="font-size:.85rem">'+p[3]+'</span></td></tr>').join('')+'</table>';
+ } else if(l.body==='tenses'){
+  html='<p>الأزمنة الستة الأكثر استخداماً في الشغل التقني:</p><div class="grammar-box">'+
+   TENSES.map(t=>'<div class="example-line"><b style="min-width:120px">'+t[0]+':</b><span class="en mono">'+t[1]+'</span>'+speakBtn(t[1])+'<span class="ar">'+t[2]+'</span></div>').join('')+'</div>'+
+   '<p class="muted">نصيحة: في التوثيق والتقارير ستقابل المضارع البسيط والماضي البسيط أكثر من غيرهما.</p>';
+ } else if(l.type==='vocab'){
+  let ws=WORDS.filter(w=>w[2]===l.cat);
+  if(l.offset!==undefined) ws=ws.slice(l.offset);
+  else ws=ws.slice(0,20);
+  html='<p>استمع للنطق وراجع معنى كل كلمة:</p><table class="word-table"><tr><th>الكلمة</th><th>المعنى</th><th>مثال</th></tr>'+
+   ws.map(w=>'<tr><td class="mono" style="font-weight:700">'+esc(w[0])+' '+speakBtn(w[0])+'</td><td>'+esc(w[1])+'</td><td><span class="mono" style="font-size:.85rem">'+esc(w[3])+'</span></td></tr>').join('')+'</table>';
+ } else if(l.type==='phrases'){
+  l.groups.forEach(gid=>{
+   const g=PHRASE_GROUPS.find(x=>x.id===gid);
+   html+='<div class="grammar-box"><h4>'+g.name+'</h4>'+g.items.map(x=>exLine(x[0],x[1])).join('')+'</div>';
+  });
+ } else if(l.type==='code'){
+  CODE_EXAMPLES.forEach(c=>{
+   html+='<h4 style="margin:14px 0 4px">'+c.title+' <span class="tag">'+c.lang+'</span></h4><div class="code-block">'+esc(c.code)+'</div><p class="muted" style="font-size:.88rem">'+c.note+'</p>';
+  });
+ } else if(l.type==='quiz'){
+  html='<p>هذا الدرس اختبار تقييمي. اضغط زر الاختبار بالأسفل لتبدأ، وستحسب نتيجتك نقاط خبرة.</p>'+
+   '<p class="muted">الأسئلة تغطي مفردات وجمل هذه الوحدة بالكامل.</p>';
+ }
+ body.innerHTML=html;
+ const cb=document.getElementById('lessonCompleteBtn');
+ cb.style.display=l.type==='quiz'?'none':'inline-flex';
+ cb.innerHTML=icon('check')+(lessonDone(l.id)?'مكتمل':'أنهيت هذا الدرس');
+ const qb=document.getElementById('lessonQuizBtn');
+ if(l.type==='quiz'){qb.style.display='inline-flex';qb.textContent='ابدأ الاختبار';}
+ else{qb.style.display='inline-flex';qb.textContent='اختبر نفسك في هذا الدرس';}
+ document.getElementById('lessonModal').classList.add('open');
+}
+function exLine(en,ar){
+ return '<div class="example-line"><span class="en mono">'+esc(en)+'</span>'+speakBtn(en)+'<span class="ar">'+ar+'</span></div>';
+}
+document.getElementById('lessonModalClose').addEventListener('click',()=>document.getElementById('lessonModal').classList.remove('open'));
+document.getElementById('lessonModal').addEventListener('click',e=>{if(e.target.id==='lessonModal')e.target.classList.remove('open');});
+document.getElementById('lessonCompleteBtn').addEventListener('click',()=>{
+ if(!currentLesson) return;
+ if(!lessonDone(currentLesson.id)){
+  S.doneLessons.push(currentLesson.id); addXP(25); save();
+  toast('أحسنت! +25 نقطة خبرة','star');
+ }
+ document.getElementById('lessonModal').classList.remove('open');
+ renderLessons();
+});
+document.getElementById('lessonQuizBtn').addEventListener('click',()=>{
+ document.getElementById('lessonModal').classList.remove('open');
+ if(!currentLesson) return;
+ let pool=[];
+ if(currentLesson.type==='quiz'){
+  if(currentLesson.unit==='all') pool=WORDS.slice();
+  else{
+   const cats=UNITS[currentLesson.unit].lessons.filter(x=>x.cat).map(x=>x.cat);
+   pool=WORDS.filter(w=>cats.includes(w[2]));
+   if(currentLesson.unit===0) pool=pool.concat(WORDS.filter(w=>w[2]==='basics'));
+  }
+ } else if(currentLesson.cat){
+  pool=WORDS.filter(w=>w[2]===currentLesson.cat);
+ } else {
+  pool=WORDS.filter(w=>w[2]==='basics');
+ }
+ startQuizGame(pool, currentLesson.id);
+});
+
+/* ================== المفردات ================== */
+let vocabCat='all', vocabQ='';
+function renderVocab(){
+ document.getElementById('vocabCount').textContent=WORDS.length+' كلمة';
+ const chips=document.getElementById('vocabChips');
+ let ch='<button class="chip'+(vocabCat==='all'?' active':'')+'" data-cat="all">الكل</button>';
+ Object.keys(CATS).forEach(k=>{ch+='<button class="chip'+(vocabCat===k?' active':'')+'" data-cat="'+k+'">'+CATS[k].name+'</button>';});
+ chips.innerHTML=ch;
+ chips.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{vocabCat=c.dataset.cat;renderVocab();}));
+ drawVocabGrid();
+}
+function drawVocabGrid(){
+ const q=vocabQ.trim().toLowerCase();
+ const ws=WORDS.filter(w=>(vocabCat==='all'||w[2]===vocabCat)&&
+   (!q||w[0].toLowerCase().includes(q)||w[1].includes(q)));
+ const grid=document.getElementById('vocabGrid');
+ if(!ws.length){grid.innerHTML='<div class="card muted">لا نتائج مطابقة للبحث.</div>';return;}
+ grid.innerHTML=ws.map(w=>
+  '<div class="word-card"><div class="w-top"><span class="w-en mono">'+esc(w[0])+'</span>'+speakBtn(w[0])+
+  '<span style="margin-inline-start:auto" class="tag">'+CATS[w[2]].name+'</span></div>'+
+  '<div class="w-ar" style="font-weight:700;color:var(--primary)">'+esc(w[1])+'</div>'+
+  '<div class="w-ex"><b class="mono">'+esc(w[3])+'</b><br>'+esc(w[4])+'</div></div>').join('');
+}
+document.getElementById('vocabSearch').addEventListener('input',e=>{vocabQ=e.target.value;drawVocabGrid();});
+
+/* ================== الجمل ================== */
+let phraseGroup='tech';
+function renderPhrases(){
+ const chips=document.getElementById('phraseChips');
+ chips.innerHTML=PHRASE_GROUPS.map(g=>'<button class="chip'+(phraseGroup===g.id?' active':'')+'" data-g="'+g.id+'">'+g.name+'</button>').join('');
+ chips.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{phraseGroup=c.dataset.g;renderPhrases();}));
+ const g=PHRASE_GROUPS.find(x=>x.id===phraseGroup);
+ document.getElementById('phrasesList').innerHTML=g.items.map(x=>exLine(x[0],x[1])).join('');
+}
+
+/* ================== الألعاب ================== */
+const GAMES=[
+ {id:'flash', name:'البطاقات التعليمية', desc:'اقلب البطاقة وراجع نفسك', icon:'cards', best:'أكثر بطاقات في جلسة'},
+ {id:'quiz', name:'الاختبار السريع', desc:'10 أسئلة اختيار من متعدد', icon:'quiz', best:'أفضل نتيجة'},
+ {id:'match', name:'لعبة المطابقة', desc:'طابق الكلمة بمعناها', icon:'match', best:'أقل وقت'},
+ {id:'type', name:'اكتب الكلمة', desc:'اكتب الكلمة الإنجليزية من معناها', icon:'keyboard', best:'أفضل سلسلة صحيحة'},
+ {id:'scramble', name:'رتب الجملة', desc:'رتب الكلمات لتبني جملة صحيحة', icon:'sort', best:'أفضل نتيجة'},
+ {id:'hang', name:'الكلمة المخفية', desc:'خمن حروف الكلمة قبل نفاد المحاولات', icon:'bulb', best:'أكثر كلمات متتالية'}
+];
+function renderGamesMenu(){
+ document.getElementById('gamesMenu').style.display='block';
+ document.getElementById('gameStage').style.display='none';
+ document.getElementById('gamesGrid').innerHTML=GAMES.map(g=>{
+  const b=S.best[g.id];
+  return '<div class="card game-card" data-game="'+g.id+'"><div class="g-icon">'+icon(g.icon)+'</div>'+
+   '<h3 style="justify-content:center">'+g.name+'</h3><p class="muted">'+g.desc+'</p>'+
+   '<div class="g-best">'+(b?('أفضل نتيجة: '+b):g.best)+'</div></div>';
+ }).join('');
+ document.querySelectorAll('[data-game]').forEach(c=>c.addEventListener('click',()=>startGame(c.dataset.game)));
+}
+function startGame(id){
+ document.getElementById('gamesMenu').style.display='none';
+ const st=document.getElementById('gameStage');
+ st.style.display='block'; st.innerHTML='';
+ if(id==='flash') startFlash();
+ if(id==='quiz') startQuizGame(WORDS.slice(), null);
+ if(id==='match') startMatch();
+ if(id==='type') startType();
+ if(id==='scramble') startScramble();
+ if(id==='hang') startHang();
+ window.scrollTo({top:0});
+}
+function stageHTML(title,inner){
+ return '<div class="game-hud"><button class="btn ghost small" id="gameBack">'+icon('back')+'الألعاب</button>'+
+  '<h3 style="flex:1;text-align:center">'+title+'</h3><span class="spacer"></span></div>'+inner;
+}
+function bindBack(){document.getElementById('gameBack').addEventListener('click',renderGamesMenu);}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function setBest(key,val,better){
+ const cur=S.best[key];
+ if(cur===undefined||better(val,cur)){S.best[key]=val;save();return true;}
+ return false;
+}
+function gameOver(title,msg,scoreLabel,again){
+ const st=document.getElementById('gameStage');
+ st.innerHTML=stageHTML(title,
+  '<div class="card game-over"><div class="go-icon">'+icon('trophy')+'</div>'+
+  '<h3>'+msg+'</h3><div class="go-score">'+scoreLabel+'</div>'+
+  '<div class="go-btns"><button class="btn" id="goAgain">'+icon('refresh')+'العب مجدداً</button>'+
+  '<button class="btn ghost" id="goMenu">قايمة الألعاب</button></div></div>');
+ bindBack();
+ document.getElementById('goAgain').addEventListener('click',again);
+ document.getElementById('goMenu').addEventListener('click',renderGamesMenu);
+}
+
+/* ---- البطاقات التعليمية ---- */
+function startFlash(){
+ let cat='all';
+ function buildDeck(){return shuffle(WORDS.filter(w=>cat==='all'||w[2]===cat)).slice(0,15);}
+ let deck=buildDeck(), i=0, known=0;
+ function draw(){
+  const st=document.getElementById('gameStage');
+  if(i>=deck.length){
+   addXP(known*2);
+   const nb=setBest('flash',known,(a,b)=>a>b);
+   gameOver('البطاقات التعليمية',(nb?'رقم جديد! ':'')+'راجعت '+deck.length+' بطاقة وعرفت '+known+' منها', '+'+(known*2)+' نقطة', startFlash);
+   return;
+  }
+  const w=deck[i];
+  let chips='<button class="chip'+(cat==='all'?' active':'')+'" data-fc="all">الكل</button>';
+  Object.keys(CATS).forEach(k=>{chips+='<button class="chip'+(cat===k?' active':'')+'" data-fc="'+k+'">'+CATS[k].name+'</button>';});
+  st.innerHTML=stageHTML('البطاقات التعليمية',
+   '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px">'+chips+'</div>'+
+   '<div class="game-hud"><span class="hud-pill">'+icon('cards')+'بطاقة '+(i+1)+' من '+deck.length+'</span><span class="spacer"></span><span class="hud-pill">'+icon('check')+'عرفت: '+known+'</span></div>'+
+   '<div class="flashcard" id="fc"><div class="flashcard-inner">'+
+    '<div class="fc-face fc-front"><div class="fc-word mono">'+esc(w[0])+'</div><div class="fc-hint">اضغط لقلب البطاقة</div></div>'+
+    '<div class="fc-face fc-back"><div class="fc-word">'+esc(w[1])+'</div><div class="fc-ex mono">'+esc(w[3])+'</div><div class="fc-ex">'+esc(w[4])+'</div></div>'+
+   '</div></div>'+
+   '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'+
+    '<button class="btn ghost" id="fcSpeak">'+icon('sound')+'استمع</button>'+
+    '<button class="btn danger" id="fcAgain">أحتاج مراجعة</button>'+
+    '<button class="btn success" id="fcKnown">'+icon('check')+'أعرفها</button></div>');
+  bindBack();
+  document.getElementById('fc').addEventListener('click',function(){this.classList.toggle('flipped');});
+  document.getElementById('fcSpeak').addEventListener('click',()=>{
+   const u=new SpeechSynthesisUtterance(w[0]); u.lang='en-US'; speechSynthesis.cancel(); speechSynthesis.speak(u);
+  });
+  document.getElementById('fcKnown').addEventListener('click',()=>{known++;i++;draw();});
+  document.getElementById('fcAgain').addEventListener('click',()=>{i++;draw();});
+  st.querySelectorAll('[data-fc]').forEach(c=>c.addEventListener('click',()=>{cat=c.dataset.fc;deck=buildDeck();i=0;known=0;draw();}));
+ }
+ draw();
+}
+
+/* ---- الاختبار السريع ---- */
+function startQuizGame(pool, lessonId){
+ pool=shuffle(pool.filter(w=>w&&w.length>=5));
+ const qs=[];
+ const n=Math.min(10,pool.length);
+ for(let k=0;k<n;k++){
+  const w=pool[k];
+  const others=shuffle(WORDS.filter(x=>x[0]!==w[0])).slice(0,3);
+  if(k%2===0){
+   qs.push({q:'ما معنى كلمة "'+w[0]+'"؟', say:w[0], opts:shuffle([w[1]].concat(others.map(o=>o[1]))), ans:w[1]});
+  }else{
+   qs.push({q:'ما الكلمة الإنجليزية التي تعني "'+w[1]+'"؟', opts:shuffle([w[0]].concat(others.map(o=>o[0]))), ans:w[0], mono:true});
+  }
+ }
+ shuffle(PREP_QUIZ).slice(0,2).forEach(p=>{
+  qs.push({q:'أكمل: '+p[0], opts:shuffle([p[1]].concat(p[2])), ans:p[1], mono:true, pre:true});
+ });
+ const quiz=shuffle(qs).slice(0,10);
+ let i=0, score=0;
+ function draw(){
+  const st=document.getElementById('gameStage');
+  if(i>=quiz.length){
+   const xp=score*10; addXP(xp);
+   const nb=setBest('quiz',score,(a,b)=>a>b);
+   if(lessonId&&score>=7&&!lessonDone(lessonId)){S.doneLessons.push(lessonId);save();}
+   gameOver('الاختبار السريع',(nb?'رقم جديد! ':'')+(score>=8?'ممتاز! مستوى قوي.':score>=5?'جيد، واصل المراجعة.':'راجع الدروس وحاول مجدداً.'),
+    score+' / '+quiz.length+' (+'+xp+' نقطة)',()=>startQuizGame(pool,lessonId));
+   return;
+  }
+  const q=quiz[i];
+  st.innerHTML=stageHTML('الاختبار السريع',
+   '<div class="game-hud"><span class="hud-pill">'+icon('quiz')+'سؤال '+(i+1)+' من '+quiz.length+'</span><span class="spacer"></span><span class="hud-pill">'+icon('star')+'النقاط: '+score+'</span></div>'+
+   '<div class="pbar" style="margin-bottom:18px"><div style="width:'+(i/quiz.length*100)+'%"></div></div>'+
+   '<div class="card"><div class="quiz-q'+(q.mono?'':'')+'">'+(q.mono?'<span class="mono">'+esc(q.q)+'</span>':esc(q.q))+
+   (q.say?' '+speakBtn(q.say):'')+'</div>'+
+   '<div class="quiz-opts">'+q.opts.map((o,oi)=>'<button class="quiz-opt'+(q.mono&&!q.pre?'':'')+'" data-oi="'+oi+'"><span class="'+(q.mono?'mono':'')+'">'+esc(o)+'</span></button>').join('')+'</div></div>');
+  bindBack();
+  st.querySelectorAll('.quiz-opt').forEach(b=>b.addEventListener('click',()=>{
+   const val=q.opts[+b.dataset.oi];
+   const ok=val===q.ans;
+   st.querySelectorAll('.quiz-opt').forEach(x=>{
+    x.disabled=true;
+    if(q.opts[+x.dataset.oi]===q.ans) x.classList.add('correct');
+   });
+   if(ok){score++;}else{b.classList.add('wrong');}
+   setTimeout(()=>{i++;draw();},900);
+  }));
+ }
+ draw();
+}
+
+/* ---- لعبة المطابقة ---- */
+function startMatch(){
+ const pairs=shuffle(WORDS).slice(0,6);
+ const tiles=shuffle(pairs.map((w,wi)=>({t:w[0],id:wi,en:true})).concat(pairs.map((w,wi)=>({t:w[1],id:wi,en:false}))));
+ let sel=null, done=0, tries=0, t0=Date.now(), timer;
+ const st=document.getElementById('gameStage');
+ function draw(){
+  st.innerHTML=stageHTML('لعبة المطابقة',
+   '<div class="game-hud"><span class="hud-pill">'+icon('match')+'طابق: '+done+' من '+pairs.length+'</span><span class="spacer"></span>'+
+   '<span class="hud-pill">'+icon('clock')+'<span id="mt">0</span> ث</span></div>'+
+   '<div class="match-grid">'+tiles.map((t,ti)=>'<div class="match-tile'+(t.done?' done':'')+(sel===ti?' sel':'')+'" data-ti="'+ti+'"><span class="'+(t.en?'mono':'')+'">'+esc(t.t)+'</span></div>').join('')+'</div>');
+  bindBack();
+  st.querySelectorAll('.match-tile:not(.done)').forEach(el=>el.addEventListener('click',()=>{
+   const ti=+el.dataset.ti;
+   if(sel===null){sel=ti;draw();return;}
+   if(sel===ti){sel=null;draw();return;}
+   tries++;
+   const a=tiles[sel],b=tiles[ti];
+   if(a.id===b.id&&a.en!==b.en){
+    a.done=b.done=true; done++; sel=null;
+    addXP(5); draw();
+    if(done===pairs.length){
+     clearInterval(timer);
+     const secs=Math.round((Date.now()-t0)/1000);
+     addXP(10);
+     const nb=setBest('match',secs,(a,b)=>a<b);
+     gameOver('لعبة المطابقة',(nb?'رقم جديد! ':'')+'أنهيتها في '+secs+' ثانية',secs+' ثانية',startMatch);
+    }
+   }else{
+    const ae=st.querySelector('[data-ti="'+sel+'"]');
+    el.classList.add('err'); if(ae)ae.classList.add('err');
+    const keep=sel; sel=null;
+    setTimeout(()=>{tiles[keep]._e=false; draw();},450);
+   }
+  }));
+ }
+ draw();
+ timer=setInterval(()=>{const m=document.getElementById('mt');if(m)m.textContent=Math.round((Date.now()-t0)/1000);else clearInterval(timer);},1000);
+}
+
+/* ---- اكتب الكلمة ---- */
+function startType(){
+ const deck=shuffle(WORDS).slice(0,10);
+ let i=0, streak=0, bestStreak=0, hints=0;
+ function draw(){
+  const st=document.getElementById('gameStage');
+  if(i>=deck.length){
+   addXP(bestStreak*3+5);
+   const nb=setBest('type',bestStreak,(a,b)=>a>b);
+   gameOver('اكتب الكلمة',(nb?'رقم جديد! ':'')+'أفضل سلسلة صحيحة: '+bestStreak+' من '+deck.length,
+    bestStreak+' متتالية',startType);
+   return;
+  }
+  const w=deck[i];
+  const hintTxt=w[0].split('').map((ch,ci)=>ci<hints?ch:(ch===' '?' ':'_')).join(' ');
+  st.innerHTML=stageHTML('اكتب الكلمة',
+   '<div class="game-hud"><span class="hud-pill">'+icon('keyboard')+'كلمة '+(i+1)+' من '+deck.length+'</span><span class="spacer"></span><span class="hud-pill">'+icon('zap')+'سلسلة: '+streak+'</span></div>'+
+   '<div class="card" style="text-align:center">'+
+    '<p style="font-size:1.15rem;font-weight:700;margin:6px 0">'+esc(w[1])+'</p>'+
+    '<p class="muted" style="font-size:.85rem">'+esc(w[4])+'</p>'+
+    '<div class="mono" style="letter-spacing:4px;font-size:1.3rem;color:var(--primary);margin:10px 0" dir="ltr">'+esc(hintTxt)+'</div>'+
+    '<input class="type-input" id="ti" placeholder="Type the English word..." autocomplete="off" autocapitalize="off" spellcheck="false">'+
+    '<div class="type-feedback" id="tf"></div>'+
+    '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'+
+     '<button class="btn ghost" id="hintBtn">'+icon('bulb')+'تلميح</button>'+
+     '<button class="btn" id="checkBtn">'+icon('check')+'تحقق</button></div></div>');
+  bindBack();
+  const inp=document.getElementById('ti'); inp.focus();
+  function check(){
+   const v=inp.value.trim().toLowerCase().replace(/\s+/g,' ');
+   const ok=v===w[0].toLowerCase();
+   const tf=document.getElementById('tf');
+   if(ok){
+    streak++; bestStreak=Math.max(bestStreak,streak);
+    tf.style.color='var(--success)'; tf.textContent='صحيح! '+w[0];
+    setTimeout(()=>{i++;hints=0;draw();},800);
+   }else{
+    streak=0;
+    tf.style.color='var(--accent)'; tf.textContent='غير صحيح، حاول مجدداً';
+    inp.select();
+   }
+  }
+  document.getElementById('checkBtn').addEventListener('click',check);
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter')check();});
+  document.getElementById('hintBtn').addEventListener('click',()=>{hints=Math.min(hints+1,w[0].length-1);draw();});
+ }
+ draw();
+}
+
+/* ---- رتب الجملة ---- */
+function startScramble(){
+ const deck=shuffle(SCRAMBLE_SENTENCES).slice(0,6);
+ let i=0, score=0;
+ function draw(){
+  const st=document.getElementById('gameStage');
+  if(i>=deck.length){
+   const xp=score*8; addXP(xp);
+   const nb=setBest('scramble',score,(a,b)=>a>b);
+   gameOver('رتب الجملة',(nb?'رقم جديد! ':'')+'رتبت '+score+' جمل صحيحة من '+deck.length,
+    score+' / '+deck.length+' (+'+xp+' نقطة)',startScramble);
+   return;
+  }
+  const words=deck[i].split(' ');
+  const bank=shuffle(words.map((w,wi)=>({w,wi})));
+  let picked=[];
+  st.innerHTML=stageHTML('رتب الجملة',
+   '<div class="game-hud"><span class="hud-pill">'+icon('sort')+'جملة '+(i+1)+' من '+deck.length+'</span><span class="spacer"></span><span class="hud-pill">'+icon('star')+'صحيحة: '+score+'</span></div>'+
+   '<div class="card"><p class="muted" style="margin-bottom:8px">اضغط الكلمات بالترتيب الصحيح:</p>'+
+   '<div class="scramble-answer" id="sa"></div>'+
+   '<div class="scramble-bank" id="sb"></div>'+
+   '<div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap">'+
+    '<button class="btn" id="scCheck">'+icon('check')+'تحقق</button>'+
+    '<button class="btn ghost" id="scClear">'+icon('refresh')+'مسح</button></div>'+
+   '<div class="type-feedback" id="scFb"></div></div>');
+  bindBack();
+  const sa=document.getElementById('sa'), sb=document.getElementById('sb');
+  function paint(){
+   sa.innerHTML=picked.map((p,pi)=>'<span class="scramble-word" data-p="'+pi+'">'+esc(p.w)+'</span>').join('');
+   sb.innerHTML=bank.filter(b=>!picked.includes(b)).map(b=>'<span class="scramble-word" data-wi="'+b.wi+'">'+esc(b.w)+'</span>').join('');
+   sa.querySelectorAll('.scramble-word').forEach(el=>el.addEventListener('click',()=>{picked.splice(+el.dataset.p,1);paint();}));
+   sb.querySelectorAll('.scramble-word').forEach(el=>el.addEventListener('click',()=>{picked.push(bank.find(b=>b.wi===+el.dataset.wi));paint();}));
+  }
+  paint();
+  document.getElementById('scClear').addEventListener('click',()=>{picked=[];paint();});
+  document.getElementById('scCheck').addEventListener('click',()=>{
+   const fb=document.getElementById('scFb');
+   if(picked.map(p=>p.w).join(' ')===deck[i]){
+    score++; fb.style.color='var(--success)'; fb.textContent='جملة صحيحة: '+deck[i];
+    setTimeout(()=>{i++;draw();},1000);
+   }else{
+    fb.style.color='var(--accent)'; fb.textContent='الترتيب غير صحيح، حاول مجدداً';
+   }
+  });
+ }
+ draw();
+}
+
+/* ---- الكلمة المخفية ---- */
+function startHang(){
+ let wins=0, round=0;
+ const totalRounds=5;
+ function newRound(){
+  const w=shuffle(WORDS.filter(x=>!x[0].includes(' ')))[0];
+  const target=w[0].toLowerCase();
+  let guessed=[], lives=6;
+  const st=document.getElementById('gameStage');
+  function draw(){
+   const shown=target.split('').map(ch=>guessed.includes(ch)?ch:'').join('');
+   const win=target.split('').every(ch=>guessed.includes(ch));
+   st.innerHTML=stageHTML('الكلمة المخفية',
+    '<div class="game-hud"><span class="hud-pill">'+icon('bulb')+'جولة '+(round+1)+' من '+totalRounds+'</span><span class="spacer"></span>'+
+    '<span class="hang-lives">'+Array.from({length:6},(_,li)=>'<svg viewBox="0 0 24 24" fill="currentColor" class="'+(li<lives?'':'lost')+'">'+IC.heart+'</svg>').join('')+'</span></div>'+
+    '<div class="card" style="text-align:center">'+
+    '<p style="font-weight:700;font-size:1.1rem">'+esc(w[1])+'</p>'+
+    '<p class="muted" style="font-size:.85rem;margin-bottom:4px">'+esc(w[4])+'</p>'+
+    '<div class="hang-letters">'+target.split('').map(ch=>'<div class="hang-slot">'+(guessed.includes(ch)?esc(ch):'')+'</div>').join('')+'</div>'+
+    '<div class="hang-kb">'+'abcdefghijklmnopqrstuvwxyz'.split('').map(L=>'<button class="hang-key'+(guessed.includes(L)?(target.includes(L)?' good':' bad'):'')+'" data-l="'+L+'" '+(guessed.includes(L)?'disabled':'')+'>'+L+'</button>').join('')+'</div>'+
+    '<div class="type-feedback" id="hf"></div></div>');
+   bindBack();
+   if(win){round++;wins++;addXP(10);
+    document.getElementById('hf').style.color='var(--success)';
+    document.getElementById('hf').textContent='أحسنت! الكلمة هي '+w[0];
+    setTimeout(next,1100); return;}
+   if(lives<=0){round++;
+    document.getElementById('hf').style.color='var(--accent)';
+    document.getElementById('hf').textContent='انتهت المحاولات. الكلمة كانت: '+w[0];
+    setTimeout(next,1600); return;}
+   st.querySelectorAll('.hang-key:not(:disabled)').forEach(b=>b.addEventListener('click',()=>{
+    guessed.push(b.dataset.l);
+    if(!target.includes(b.dataset.l)) lives--;
+    draw();
+   }));
+  }
+  function next(){
+   if(round>=totalRounds){
+    const nb=setBest('hang',wins,(a,b)=>a>b);
+    gameOver('الكلمة المخفية',(nb?'رقم جديد! ':'')+'خمنت '+wins+' كلمات من '+totalRounds,
+     wins+' / '+totalRounds,startHang);
+   }else newRound();
+  }
+  draw();
+ }
+ newRound();
+}
+
+/* ================== خطة التعلم ================== */
+const PLAN_DEFS={
+ 15:{name:'الخطة المكثفة (15 يوماً)',desc:'تعلم سريع ومركز: درس ولعبة كل يوم',days:15},
+ 30:{name:'الخطة الشاملة (30 يوماً)',desc:'تعلم متكامل بإيقاع مريح ومراجعة أوسع',days:30}
+};
+const ALL_LESSONS=UNITS.flatMap(u=>u.lessons);
+const GAME_IDS=['flash','quiz','match','type','scramble','hang'];
+function buildSchedule(days){
+ const sched=[];
+ for(let d=0;d<days;d++){
+  const tasks=[];
+  const li=Math.floor(d*ALL_LESSONS.length/days);
+  if(li<ALL_LESSONS.length) tasks.push({type:'lesson',id:ALL_LESSONS[li].id,label:'أكمل درس: '+ALL_LESSONS[li].title});
+  tasks.push({type:'game',id:GAME_IDS[d%GAME_IDS.length],label:'العب: '+GAMES.find(g=>g.id===GAME_IDS[d%GAME_IDS.length]).name});
+  const cats=Object.keys(CATS);
+  const c=cats[d%cats.length];
+  tasks.push({type:'review',cat:c,label:'راجع 10 كلمات من فئة '+CATS[c].name});
+  sched.push(tasks);
+ }
+ return sched;
+}
+function renderPlan(){
+ const picker=document.getElementById('planPicker');
+ const dash=document.getElementById('planDashboard');
+ if(!S.plan){
+  picker.style.display='block'; dash.style.display='none';
+  document.getElementById('planCards').innerHTML=Object.keys(PLAN_DEFS).map((k,pi)=>{
+   const p=PLAN_DEFS[k];
+   return '<div class="card plan-card'+(pi===0?' popular':'')+'">'+(pi===0?'<div class="ribbon">مقترحة</div>':'')+
+    '<h3 style="justify-content:center">'+p.name+'</h3><p class="muted" style="text-align:center">'+p.desc+'</p><ul>'+
+    '<li>'+icon('check')+'دروس المنهج الستة عشر موزعة على الأيام</li>'+
+    '<li>'+icon('check')+'لعبة تعليمية مختلفة كل يوم</li>'+
+    '<li>'+icon('check')+'مراجعة يومية لعشر كلمات</li>'+
+    '<li>'+icon('check')+'نقاط خبرة وسلسلة أيام تحفظ تلقائياً</li></ul>'+
+    '<button class="btn" style="width:100%" data-plan="'+k+'">ابدأ هذه الخطة</button></div>';
+  }).join('');
+  document.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>{
+   S.plan={days:+b.dataset.plan,current:0,done:{},sched:buildSchedule(+b.dataset.plan)};
+   save(); toast('بدأت خطتك! أكمل مهام اليوم الأول','star'); renderPlan();
+  }));
+  return;
+ }
+ picker.style.display='none'; dash.style.display='block';
+ const p=S.plan, def=PLAN_DEFS[p.days];
+ document.getElementById('planTitle').textContent=def.name+' - اليوم '+(Math.min(p.current+1,p.days))+' من '+p.days;
+ /* مهام اليوم */
+ const finished=p.current>=p.days;
+ let tt='';
+ if(finished){
+  tt='<div class="game-over"><div class="go-icon">'+icon('trophy')+'</div><h3>مبروك! أنهيت '+def.name+'</h3><p class="muted">يمكنك إنهاء الخطة والبدء من جديد أو الاكتفاء بالألعاب والمراجعة.</p></div>';
+ }else{
+  const dayTasks=p.sched[p.current]||[];
+  const doneMap=p.done[p.current]||{};
+  tt=dayTasks.map((t,ti)=>{
+   const dn=!!doneMap[ti];
+   return '<div class="task-line'+(dn?' done':'')+'"><div class="t-check" data-tt="'+ti+'">'+icon('check')+'</div>'+
+    '<div class="t-body">'+esc(t.label)+'</div>'+
+    '<button class="btn ghost small" data-tgo="'+t.type+'" data-tid="'+(t.id||t.cat||'')+'">اذهب</button></div>';
+  }).join('')+'<p class="muted" style="margin-top:8px">علم على كل مهمة تنجزها. إكمال كل مهام اليوم ينقلك لليوم التالي ويمنحك 20 نقطة.</p>';
+ }
+ document.getElementById('todayTasks').innerHTML=tt;
+ document.querySelectorAll('.t-check').forEach(c=>c.addEventListener('click',()=>{
+  const ti=+c.dataset.tt;
+  if(!p.done[p.current])p.done[p.current]={};
+  p.done[p.current][ti]=!p.done[p.current][ti];
+  const all=p.sched[p.current].every((_,xi)=>p.done[p.current][xi]);
+  if(all){
+   p.current++; addXP(20); touchActivity();
+   toast('يوم مكتمل! +20 نقطة خبرة','trophy');
+  }
+  save(); renderPlan();
+ }));
+ document.querySelectorAll('[data-tgo]').forEach(b=>b.addEventListener('click',()=>{
+  const ty=b.dataset.tgo, id=b.dataset.tid;
+  if(ty==='lesson'){go('lessons');}
+  else if(ty==='game'){go('games');}
+  else{vocabCat=id;go('vocab');}
+ }));
+ /* خريطة الأيام */
+ let dg='';
+ for(let d=0;d<p.days;d++){
+  const cls=d<p.current?'done':(d===p.current?'today':'future');
+  dg+='<div class="day-cell '+cls+'"><span class="d-num">'+(d+1)+'</span>'+(d<p.current?icon('check'):'')+'</div>';
+ }
+ document.getElementById('dayGrid').innerHTML=dg;
+}
+document.getElementById('planResetBtn').addEventListener('click',()=>{
+ if(confirm('هل تريد إنهاء خطتك الحالية؟ سيفقد تقدم الأيام لكن نقاطك تبقى.')){
+  S.plan=null; save(); renderPlan(); toast('انتهت الخطة. يمكنك بدء خطة جديدة');
+ }
+});
+
+/* ================== التهيئة ================== */
+load();
+setTheme(S.theme);
+document.getElementById('themeBtn').addEventListener('click',()=>setTheme(S.theme==='dark'?'light':'dark'));
+document.getElementById('burger').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
+window.addEventListener('hashchange',applyRoute);
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape') document.getElementById('lessonModal').classList.remove('open');
+});
+applyRoute();
+</script>
 </body>
-                            </html>
+</html>
